@@ -524,7 +524,8 @@ let CONDITION_SEMANTICS_INVERT_CONDITION = prove
 (* ------------------------------------------------------------------------- *)
 
 (*** We don't support quite all the addressing modes in C1.3.3.
- *** In particular we ignore extended 32-bit registers, which we'll never use
+ *** Extended 32-bit register offsets are represented by composing an
+ *** Extendedreg component with Register_Offset or Shiftreg_Offset.
  ***
  *** We have a numeric parameter in the Shiftreg_Offset but it's only
  *** allowed to be log_2(transfer_size), i.e. usually 3. We also just treat all
@@ -1109,6 +1110,15 @@ let arm_DUP_GEN = define
             else word_duplicate (word_zx n:8 word) in
           (Rd := word_zx d:(128)word) s`;;
 
+(*** DUP (element), scalar form (e.g. mov Dd, Vn.d[index]): extract the     ***)
+(*** index-th esize-bit element of Rn and write it, zero-extended, to the      ***)
+(*** 128-bit SIMD destination.  Distinct from the vector arm_DUP_ELEM.        ***)
+let arm_DUP_ELEM_SCALAR = define
+ `arm_DUP_ELEM_SCALAR Rd Rn idx esize =
+    \s. let n:(128)word = read Rn (s:armstate) in
+        let e:(64)word = word_subword n (idx * esize, esize) in
+        (Rd := word_zx e:(128)word) s`;;
+
 (*** DUP (element): broadcast a single esize-bit lane (index idx) of Vn        ***)
 (*** across the destination.  esize is the element size; idx is the source     ***)
 (*** lane index.  datasize is 64 or 128.                                       ***)
@@ -1472,7 +1482,8 @@ let arm_SHL_VEC = define
         else
           let n:(64)word = word_subword n (0,64) in
           let d:(64)word =
-            if esize = 32 then usimd2 (\x. word_shl x amt) n
+            if esize = 64 then word_shl n amt
+            else if esize = 32 then usimd2 (\x. word_shl x amt) n
             else if esize = 16 then usimd4 (\x. word_shl x amt) n
             else usimd8 (\x. word_shl x amt) n in
           (Rd := word_zx d:(128)word) s`;;
@@ -2989,8 +3000,71 @@ let arm_STRB = define
             else (=))
          else ASSIGNS entirety) s`;;
 
+let arm_LDRH = define
+ `arm_LDRH (Rt:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           Rt := word_zx (read (memory :> bytes16 addr) s) ,,
+           events := CONS (EventLoad (addr,2)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+let arm_STRH = define
+ `arm_STRH (Rt:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           memory :> bytes16 addr := word_zx (read Rt s) ,,
+           events := CONS (EventStore (addr,2)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+let arm_LDRSB = define
+ `arm_LDRSB (Rt:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           Rt := word_sx (read (memory :> bytes8 addr) s) ,,
+           events := CONS (EventLoad (addr,1)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+let arm_LDRSH = define
+ `arm_LDRSH (Rt:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           Rt := word_sx (read (memory :> bytes16 addr) s) ,,
+           events := CONS (EventLoad (addr,2)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
 (*** the actually encodable offsets are a bit more limited for LDP ***)
 (*** But this is all ignored at the present level and left to decoder ***)
+
+(*** LDP with Rt1 = Rt2 is CONSTRAINED UNPREDICTABLE (the result may be ***)
+(*** UNKNOWN, or the instruction a NOP or UNDEFINED), so like the other ***)
+(*** unpredictable cases it has arbitrary semantics, ASSIGNS entirety.  ***)
+(*** The orthogonality condition already excludes Rt1 = Rt2 except for  ***)
+(*** the zero registers XZR and WZR, which as constants are orthogonal  ***)
+(*** to themselves; hence the explicit ~(Rt1 = Rt2).                    ***)
 
 let arm_LDP = define
  `arm_LDP (Rt1:(armstate,N word)component)
@@ -2998,7 +3072,7 @@ let arm_LDP = define
     \s. let base = read Rn s in
         let addr = word_add base (offset_address off s) in
         (if (Rn = SP ==> aligned 16 base) /\
-            orthogonal_components Rt1 Rt2 /\
+            ~(Rt1 = Rt2) /\ orthogonal_components Rt1 Rt2 /\
             (offset_writesback off
              ==> orthogonal_components Rt1 Rn /\ orthogonal_components Rt2 Rn)
          then
@@ -3323,6 +3397,107 @@ let arm_ST3 = define
                           (read events s) ,,
            (if offset_writesback off
             then Rn := word_add address (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+(* Three-register contiguous load/store for little-endian LD1/ST1. *)
+
+let arm_LDP3 = define
+ `arm_LDP3 (Rt1:(armstate,N word)component)
+           (Rt2:(armstate,N word)component)
+           (Rt3:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            orthogonal_components Rt1 Rt2 /\
+            orthogonal_components Rt1 Rt3 /\
+            orthogonal_components Rt2 Rt3 /\
+            (offset_writesback off
+             ==> orthogonal_components Rt1 Rn /\ orthogonal_components Rt2 Rn /\
+                 orthogonal_components Rt3 Rn)
+         then
+           let w = dimindex(:N) DIV 8 in
+           Rt1 := read (memory :> wbytes addr) s ,,
+           Rt2 := read (memory :> wbytes(word_add addr (word w))) s ,,
+           Rt3 := read (memory :> wbytes(word_add addr (word(2 * w)))) s ,,
+           events := CONS (EventLoad (addr,3 * w)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+let arm_STP3 = define
+ `arm_STP3 (Rt1:(armstate,N word)component)
+           (Rt2:(armstate,N word)component)
+           (Rt3:(armstate,N word)component) Rn off =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off
+             ==> orthogonal_components Rt1 Rn /\ orthogonal_components Rt2 Rn /\
+                 orthogonal_components Rt3 Rn)
+         then
+           let w = dimindex(:N) DIV 8 in
+           memory :> wbytes addr := read Rt1 s ,,
+           memory :> wbytes(word_add addr (word w)) := read Rt2 s ,,
+           memory :> wbytes(word_add addr (word(2 * w))) := read Rt3 s ,,
+           events := CONS (EventStore (addr,3 * w)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+(* LD1/ST1 (single structure, single lane). Loads/stores one element of a
+   vector register, leaving the other lanes intact for LD1 (asisdlso class).
+   esize selects the lane width (8/16/32/64), ix the lane index. *)
+
+let arm_LD1_LANE = define
+ `arm_LD1_LANE (Rt:(armstate,(128)word)component) Rn off esize ix =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           let old:(128)word = read Rt s in
+           let nu:(128)word =
+             (if esize = 64 then
+                word_insert old (64 * ix,64)
+                  ((read (memory :> wbytes addr) s):(64)word)
+              else if esize = 32 then
+                word_insert old (32 * ix,32)
+                  ((read (memory :> wbytes addr) s):(32)word)
+              else if esize = 16 then
+                word_insert old (16 * ix,16)
+                  ((read (memory :> wbytes addr) s):(16)word)
+              else
+                word_insert old (8 * ix,8)
+                  ((read (memory :> wbytes addr) s):(8)word)) in
+           Rt := nu ,,
+           events := CONS (EventLoad (addr,esize DIV 8)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
+            else (=))
+         else ASSIGNS entirety) s`;;
+
+let arm_ST1_LANE = define
+ `arm_ST1_LANE (Rt:(armstate,(128)word)component) Rn off esize ix =
+    \s. let base = read Rn s in
+        let addr = word_add base (offset_address off s) in
+        (if (Rn = SP ==> aligned 16 base) /\
+            (offset_writesback off ==> orthogonal_components Rt Rn)
+         then
+           let v:(128)word = read Rt s in
+           (if esize = 64 then
+              memory :> wbytes addr := (word_subword v (64 * ix,64):(64)word)
+            else if esize = 32 then
+              memory :> wbytes addr := (word_subword v (32 * ix,32):(32)word)
+            else if esize = 16 then
+              memory :> wbytes addr := (word_subword v (16 * ix,16):(16)word)
+            else
+              memory :> wbytes addr := (word_subword v (8 * ix,8):(8)word)) ,,
+           events := CONS (EventStore (addr,esize DIV 8)) (read events s) ,,
+           (if offset_writesback off
+            then Rn := word_add base (offset_writeback off s)
             else (=))
          else ASSIGNS entirety) s`;;
 
@@ -3990,6 +4165,19 @@ let arm_ZIP2_ALT =       EXPAND_SIMD_RULE arm_ZIP2;;
 let arm_LD2_ALT =        EXPAND_SIMD_RULE arm_LD2;;
 let arm_ST2_ALT =        EXPAND_SIMD_RULE arm_ST2;;
 
+(*** Single-lane LD1/ST1: specialise the esize cascade to the 32-bit (.s)
+ *** form actually decoded, leaving the lane index ix symbolic. ***)
+let arm_LD1_LANE_ALT =
+  (CONV_RULE(TOP_DEPTH_CONV let_CONV) o
+   CONV_RULE NUM_REDUCE_CONV o
+   GEN_REWRITE_CONV I [arm_LD1_LANE])
+  `arm_LD1_LANE Rt Rn off 32 ix`;;
+let arm_ST1_LANE_ALT =
+  (CONV_RULE(TOP_DEPTH_CONV let_CONV) o
+   CONV_RULE NUM_REDUCE_CONV o
+   GEN_REWRITE_CONV I [arm_ST1_LANE])
+  `arm_ST1_LANE Rt Rn off 32 ix`;;
+
 let arm_SQDMULH_VEC_ALT =
   REWRITE_RULE[word_2smulh] (EXPAND_SIMD_RULE arm_SQDMULH_VEC);;
 
@@ -4090,7 +4278,7 @@ let ARM_OPERATION_CLAUSES =
        arm_CBNZ_ALT; arm_CBZ_ALT; arm_CCMN; arm_CCMP; arm_CLZ;
        arm_CMGE_VEC_ALT; arm_CMGT_VEC_ALT; arm_CMHI_VEC_ALT; arm_CMLE_VEC_ZERO_ALT; arm_CNT_ALT;
        arm_CSEL; arm_CSINC; arm_CSINV; arm_CSNEG;
-       arm_DUP_ELEM_ALT; arm_DUP_GEN_ALT;
+       arm_DUP_ELEM_ALT; arm_DUP_ELEM_SCALAR; arm_DUP_GEN_ALT;
        arm_EON; arm_EOR; arm_EOR_VEC; arm_EOR3; arm_EXT; arm_EXTR;
        arm_FCSEL; arm_FMOV_FtoI; arm_FMOV_ItoF; arm_INS; arm_INS_GEN;
        arm_LSL; arm_LSLV; arm_LSR; arm_LSRV;
@@ -4164,6 +4352,10 @@ let ARM_OPERATION_CLAUSES =
 
 let ARM_LOAD_STORE_CLAUSES =
   map (CONV_RULE(TOP_DEPTH_CONV let_CONV) o SPEC_ALL)
-      [arm_LDR; arm_STR; arm_LDRB; arm_STRB; arm_LDP; arm_STP;
+      [arm_LDR; arm_STR; arm_LDRB; arm_STRB;
+       arm_LDRH; arm_STRH; arm_LDRSB; arm_LDRSH;
+       arm_LDP; arm_STP;
+       arm_LDP3; arm_STP3;
        arm_LDP4; arm_STP4;
-       arm_LD2_ALT; arm_ST2_ALT; arm_LD1R; arm_LD3_ALT; arm_ST3_ALT];;
+       arm_LD2_ALT; arm_ST2_ALT; arm_LD1R; arm_LD3_ALT; arm_ST3_ALT;
+       arm_LD1_LANE_ALT; arm_ST1_LANE_ALT];;

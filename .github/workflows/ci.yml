@@ -3,9 +3,6 @@ name: CI
 on:
   pull_request:
 
-env:
-  HOLLIGHT_COMMIT: "217dd32e798d98926d3ab81ed3dfcdf435831e1f"
-
 jobs:
   s2n-bignum-tests:
     strategy:
@@ -93,30 +90,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dependent packages
-      run: |
-        sudo apt update
-        sudo apt install libpcre2-dev ocaml libstring-shellquote-perl libgmp-dev xdot
-        wget https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh
-        chmod +x install.sh
-        echo "/usr/local/bin" | sh ./install.sh --version 2.5.2
-        opam init --disable-sandboxing
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
+    - uses: ./.github/actions/setup-hol-light
 
     - name: Run tests
       run: |
-        export HOLDIR=`pwd`/hol-light
         cd ${{ matrix.arch }}
         make sematest
 
@@ -133,6 +110,7 @@ jobs:
           executor_env: S2N_BIGNUM_AARCH64_EXECUTOR
           executor: tools/simulate-persistent arm
           run: qemu-aarch64
+          expect_features: sha3
         - arch: x86
           runner: ubuntu-24.04-arm
           packages: gcc-x86-64-linux-gnu binutils-x86-64-linux-gnu qemu-user
@@ -149,27 +127,9 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dependent packages
-      run: |
-        sudo apt update
-        sudo apt install libpcre2-dev ocaml libstring-shellquote-perl \
-          libgmp-dev xdot ${{ matrix.packages }}
-        wget https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh
-        chmod +x install.sh
-        echo "/usr/local/bin" | sh ./install.sh --version 2.5.2
-        opam init --disable-sandboxing
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
+    - uses: ./.github/actions/setup-hol-light
+      with:
+        linux-packages: ${{ matrix.packages }}
 
     - name: Run cross-cosimulation tests
       env:
@@ -180,10 +140,10 @@ jobs:
         COSIM_LDFLAGS: -static
         COSIM_RUN: ${{ matrix.run }}
         COSIM_RUN_ARGS: -cpu max
+        COSIM_EXPECT_FEATURES: ${{ matrix.expect_features }}
         EXECUTOR_ENV: ${{ matrix.executor_env }}
         EXECUTOR_COMMAND: ${{ matrix.executor }}
       run: |
-        export HOLDIR=`pwd`/hol-light
         make -C "$TARGET" \
           HOLDIR="$HOLDIR" \
           proofs/simulator.native
@@ -192,6 +152,52 @@ jobs:
           S2N_BIGNUM_SEMATEST_SEED=1 \
           "./$TARGET/proofs/simulator.native"
 
+  # Cosimulate x86 under Intel SDE so AVX-512 instruction models are tested
+  # on an emulated AVX-512 CPU regardless of the runner's actual hardware.
+  # The executor then passes the whole ZMM and opmask registers (312 state
+  # words); without AVX-512, as under qemu-x86_64 below, it passes the YMM
+  # registers only and the cases needing AVX-512 are skipped.
+  s2n-bignum-sematest-sde:
+    strategy:
+      matrix:
+        sde_cpu: [spr]
+
+    runs-on: ubuntu-24.04
+
+    env:
+      SDE_VERSION_TAG: sde-external-9.58.0-2025-06-16-lin
+      SDE_URL: https://downloadmirror.intel.com/859732/sde-external-9.58.0-2025-06-16-lin.tar.xz
+      SDE_SHA256: f849acecad4c9b108259c643b2688fd65c35723cd23368abe5dd64b917cc18c0
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - uses: ./.github/actions/setup-hol-light
+
+    - name: Install Intel SDE
+      run: |
+        curl -sSL -o sde.tar.xz "$SDE_URL"
+        echo "$SDE_SHA256  sde.tar.xz" | sha256sum -c -
+        tar -xJf sde.tar.xz
+        echo "SDE_PATH=`pwd`/$SDE_VERSION_TAG/sde64" >> "$GITHUB_ENV"
+        # Pin attaches to the traced process via ptrace.
+        sudo sysctl -w kernel.yama.ptrace_scope=0
+
+    - name: Run SDE cosimulation tests
+      env:
+        COSIM_LDFLAGS: -static
+        COSIM_RUN_ARGS: -${{ matrix.sde_cpu }} -chip_check_exe_only --
+        COSIM_EXPECT_FEATURES: avx512f,avx512bw,avx512dq,avx512vl
+      run: |
+        "$SDE_PATH" -${{ matrix.sde_cpu }} -- /bin/true
+        make -C x86 HOLDIR="$HOLDIR" proofs/simulator.native
+        env COSIM_RUN="$SDE_PATH" \
+          S2N_BIGNUM_X86_64_EXECUTOR="tools/simulate-persistent x86" \
+          S2N_BIGNUM_SEMATEST_CASES=1000 \
+          S2N_BIGNUM_SEMATEST_SEED=1 \
+          ./x86/proofs/simulator.native
+
   s2n-bignum-sematest-riscv:
     runs-on: ubuntu-24.04
 
@@ -199,36 +205,48 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dependent packages
-      run: |
-        sudo apt update
-        sudo apt install libpcre2-dev ocaml libstring-shellquote-perl \
-          libgmp-dev xdot qemu-system-misc \
-          gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
-        wget https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh
-        chmod +x install.sh
-        echo "/usr/local/bin" | sh ./install.sh --version 2.5.2
-        opam init --disable-sandboxing
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
+    - uses: ./.github/actions/setup-hol-light
+      with:
+        linux-packages: qemu-system-misc gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
 
     - name: Run RV32IM cosimulation tests
       run: |
-        export HOLDIR=`pwd`/hol-light
         make -C riscv \
           HOLDIR="$HOLDIR" \
           proofs/simulator.native
         env S2N_BIGNUM_RV32IM_EXECUTOR=./riscv/proofs/cosim-runner \
+          S2N_BIGNUM_SEMATEST_SECONDS=2400 \
+          S2N_BIGNUM_SEMATEST_SEED=1 \
+          ./riscv/proofs/simulator.native
+
+  s2n-bignum-sematest-riscv-sail:
+    runs-on: ubuntu-24.04
+
+    env:
+      SAIL_RISCV_VERSION: "0.16"
+      SAIL_RISCV_SHA256: "f9bb8a32b8f3eddbdf69b3a29d96dff4ba1e77f45877165e0478418367da6bee"
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - uses: ./.github/actions/setup-hol-light
+      with:
+        linux-packages: gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf
+
+    - name: Install the Sail RISC-V model
+      run: |
+        wget https://github.com/riscv/sail-riscv/releases/download/${{ env.SAIL_RISCV_VERSION }}/sail-riscv-Linux-x86_64.tar.gz
+        echo "${{ env.SAIL_RISCV_SHA256 }}  sail-riscv-Linux-x86_64.tar.gz" | sha256sum -c
+        tar -xzf sail-riscv-Linux-x86_64.tar.gz
+        echo "SAIL_RISCV_SIM=`pwd`/sail-riscv-Linux-x86_64/bin/sail_riscv_sim" >> "$GITHUB_ENV"
+
+    - name: Run RV32IM cosimulation tests on the Sail model
+      run: |
+        make -C riscv \
+          HOLDIR="$HOLDIR" \
+          proofs/simulator.native proofs/sail-cosim.elf
+        env S2N_BIGNUM_RV32IM_EXECUTOR=./riscv/proofs/sail-cosim-runner \
           S2N_BIGNUM_SEMATEST_SECONDS=2400 \
           S2N_BIGNUM_SEMATEST_SEED=1 \
           ./riscv/proofs/simulator.native
@@ -244,30 +262,10 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dependent packages
-      run: |
-        sudo apt update
-        sudo apt install libpcre2-dev ocaml libstring-shellquote-perl libgmp-dev xdot
-        wget https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh
-        chmod +x install.sh
-        echo "/usr/local/bin" | sh ./install.sh --version 2.5.2
-        opam init --disable-sandboxing
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
+    - uses: ./.github/actions/setup-hol-light
 
     - name: Run tutorial
       run: |
-        export HOLDIR=`pwd`/hol-light
         cd ${{ matrix.arch }}
         make tutorial -j2
 
@@ -343,67 +341,43 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Install dependent packages
-      run: |
-        brew install opam
-        opam init -a
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
+    - uses: ./.github/actions/setup-hol-light
 
     - name: Run tutorial
       run: |
-        export HOLDIR=`pwd`/hol-light
         cd arm
         make tutorial -j2
 
   s2n-bignum-proofs:
+    name: s2n-bignum-proofs (${{ matrix.arch }})
+    permissions:
+      contents: read
     strategy:
-        matrix:
-          arch: [arm, x86]
-    runs-on:
-      - codebuild-s2n-bignum-github-actions-${{ github.run_id }}-${{ github.run_attempt }}
-
+      fail-fast: false
+      matrix:
+        arch: [arm, x86]
+    runs-on: codebuild-s2n-bignum-github-actions-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/proofs
+        with:
+          arch: ${{ matrix.arch }}
 
-    - name: Install dependent packages
-      run: |
-        sudo apt --allow-insecure-repositories update
-        sudo apt -y install libpcre2-dev ocaml binutils-aarch64-linux-gnu binutils-aarch64-linux-gnu binutils-x86-64-linux-gnu libstring-shellquote-perl libgmp-dev xdot
-        wget https://raw.githubusercontent.com/ocaml/opam/master/shell/install.sh
-        chmod +x install.sh
-        echo "/usr/local/bin" | sh ./install.sh --version 2.5.2
-        opam init --disable-sandboxing
-
-    - name: Install HOL Light
-      run: |
-        git clone https://github.com/jrh13/hol-light.git
-        cd hol-light
-        git checkout ${{ env.HOLLIGHT_COMMIT }}
-        make switch-5
-        eval $(opam env)
-        echo $(ocamlc -version)
-        echo $(camlp5 -v)
-        HOLLIGHT_USE_MODULE=1 make
-        cd ..
-
-    - name: Run proofs and tutorial
-      run: |
-        export HOLDIR=`pwd`/hol-light
-        export BUILD_CORE_COUNT=15
-        export CORE_COUNT=64
-        cd ${{ matrix.arch }}
-        make -j ${BUILD_CORE_COUNT} build_proofs build_tutorial
-        make -j ${CORE_COUNT} proofs tutorial
-        ../tools/collect-times.sh ${{ matrix.arch }}
+  proof-timing-report:
+    needs: s2n-bignum-proofs
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+      # Post the report comment. Fork PRs only get read access.
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compare proof times with the tested merge's base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/proof_timing/report.py --slowest 150 --min-seconds 600

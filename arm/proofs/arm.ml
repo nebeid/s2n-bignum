@@ -230,6 +230,36 @@ let DREG_EXPAND_CLAUSES = prove
    D31 = Q31 :> zerotop_64`,
   REWRITE_TAC(!component_alias_thms));;
 
+(* Expand the scalar SIMD&FP sub-registers (S/H/B) down to the full Q register
+   (using the Qn aliases, so the result matches the Q-register state exposed by
+   the cosimulator's regfile) composed with the appropriate zerotop chain.  This
+   lets reads/writes of the S/H/B components reduce against the Q-register state
+   in the same way the existing WREG/DREG expand clauses do.  The decoder
+   produces SREG n / HREG n / BREG n with a concrete index n, so we enumerate
+   the 32 registers; the Qn alias on the RHS is what the input/regfile rewrite
+   knows about. *)
+
+let SREG_EXPAND_CLAUSES = prove
+ (list_mk_conj (map (fun i ->
+    let s = string_of_int i in
+    parse_term("SREG "^s^" = (Q"^s^" :> zerotop_64) :> zerotop_32")) (0--31)),
+  REWRITE_TAC[SREG; DREG] THEN REWRITE_TAC(!component_alias_thms));;
+
+let HREG_EXPAND_CLAUSES = prove
+ (list_mk_conj (map (fun i ->
+    let s = string_of_int i in
+    parse_term("HREG "^s^" = ((Q"^s^" :> zerotop_64) :> zerotop_32) :> zerotop_16"))
+    (0--31)),
+  REWRITE_TAC[HREG; SREG; DREG] THEN REWRITE_TAC(!component_alias_thms));;
+
+let BREG_EXPAND_CLAUSES = prove
+ (list_mk_conj (map (fun i ->
+    let s = string_of_int i in
+    parse_term("BREG "^s^
+      " = (((Q"^s^" :> zerotop_64) :> zerotop_32) :> zerotop_16) :> zerotop_8"))
+    (0--31)),
+  REWRITE_TAC[BREG; HREG; SREG; DREG] THEN REWRITE_TAC(!component_alias_thms));;
+
 let READ_SHIFTEDREG_CLAUSES = prove
  (`read (Shiftedreg Rn LSL n) s = word_shl (read Rn s) n /\
    read (Shiftedreg Rn LSR n) s = word_ushr (read Rn s) n /\
@@ -271,6 +301,7 @@ let ARM_EXEC_CONV =
     REWRITE_CONV [offset_writesback; offset_writeback;
                   no_offset; OFFSET_ADDRESS_CLAUSES] THENC
     ONCE_DEPTH_CONV(EQT_INTRO o ORTHOGONAL_COMPONENTS_CONV) THENC
+    ONCE_DEPTH_CONV DISTINCT_REGISTERS_CONV THENC
     REWRITE_CONV[] THENC
     ONCE_DEPTH_CONV(LAND_CONV DIMINDEX_CONV THENC NUM_DIV_CONV) THENC
     GEN_REWRITE_CONV ONCE_DEPTH_CONV
@@ -282,11 +313,16 @@ let ARM_EXEC_CONV =
     GEN_REWRITE_CONV ONCE_DEPTH_CONV [CONJUNCT2 SEQ_ID]) ORELSEC
    (GEN_REWRITE_CONV I ARM_OPERATION_CLAUSES THENC
     REWRITE_CONV [condition_semantics])) THENC
-  REWRITE_CONV[WREG_EXPAND_CLAUSES; DREG_EXPAND_CLAUSES] THENC
+  REWRITE_CONV[WREG_EXPAND_CLAUSES; DREG_EXPAND_CLAUSES;
+               SREG_EXPAND_CLAUSES; HREG_EXPAND_CLAUSES; BREG_EXPAND_CLAUSES;
+               WSP] THENC
   REWRITE_CONV[READ_RVALUE; ARM_ZERO_REGISTER;
                ASSIGN_ZEROTOP_32; ASSIGN_ZEROTOP_64;
+               ASSIGN_ZEROTOP_16; ASSIGN_ZEROTOP_8;
                READ_ZEROTOP_32; WRITE_ZEROTOP_32;
                READ_ZEROTOP_64; WRITE_ZEROTOP_64;
+               READ_ZEROTOP_16; WRITE_ZEROTOP_16;
+               READ_ZEROTOP_8; WRITE_ZEROTOP_8;
                READ_SHIFTEDREG_CLAUSES; READ_EXTENDEDREG_CLAUSES;
                READ_LANE_CLAUSES] THENC
   DEPTH_CONV(WORD_NUM_RED_CONV ORELSEC WORD_WORD_OPERATION_CONV);;
@@ -364,6 +400,20 @@ let is_read_events = is_read_named_component "events";;
  *** .. if it is a valid byte sequence, or None otherwise.
  ***)
 
+(*** Evaluate closed word subterms other than numerals, which arise in
+ *** addresses using shifted or extended registers when the registers are
+ *** known. The result is a numeral reduced modulo the word size.
+ ***)
+
+let WORD_CLOSED_RED_CONV tm =
+  match tm with
+    Comb(Const("word",_),n) when is_numeral n ->
+      failwith "WORD_CLOSED_RED_CONV"
+  | _ -> match type_of tm with
+           Tyapp("word",[_]) when frees tm = [] ->
+             CHANGED_CONV(DEPTH_CONV WORD_NUM_RED_CONV) tm
+         | _ -> failwith "WORD_CLOSED_RED_CONV";;
+
 let ARM_CONV (decode_ths:thm option array) (ths:thm list) tm =
   (* Find `read PC .. = ..` from ths (assumptions). *)
   let pc_th = try find
@@ -424,6 +474,7 @@ let ARM_CONV (decode_ths:thm option array) (ths:thm list) tm =
     RAND_CONV NUM_REDUCE_CONV) THENC
   TOP_DEPTH_CONV COMPONENT_WRITE_OVER_WRITE_CONV THENC
   GEN_REWRITE_CONV (SUB_COMPONENTS_CONV o TOP_DEPTH_CONV) ths THENC
+  SUB_COMPONENTS_CONV (ONCE_DEPTH_CONV WORD_CLOSED_RED_CONV) THENC
   GEN_REWRITE_CONV TOP_DEPTH_CONV [WORD_VAL] THENC
   ONCE_DEPTH_CONV WORD_PC_PLUS_CONV THENC
   ONCE_DEPTH_CONV NORMALIZE_RELATIVE_ADDRESS_CONV THENC
@@ -732,6 +783,9 @@ let ARM_SUBROUTINE_SIM_ABBREV_TAC tupper ilist0 =
 (* ------------------------------------------------------------------------- *)
 (* Simulate a macro, generating subgoal from a template                      *)
 (* The state variable of template's postcondition must be 's'.               *)
+(* ARM_MACRO_SIM_ABBREV_TAC execth mc ... takes the execution theorem of the *)
+(* machine code mc, execth = ARM_MK_EXEC_RULE mc, made once by the caller    *)
+(* and shared by all macros of mc (decoding mc takes long for long code).    *)
 (* ------------------------------------------------------------------------- *)
 
 let ARM_MACRO_SIM_ABBREV_TAC =
@@ -764,8 +818,7 @@ let ARM_MACRO_SIM_ABBREV_TAC =
     CONV_RULE (ONCE_DEPTH_CONV NORMALIZE_ADD_SUBTRACT_WORD_CONV) o
     GEN_REWRITE_RULE ONCE_DEPTH_CONV
      [WORD_RULE `word_add z (word 0):int64 = z`] in
-  fun mc ->
-    let execth = ARM_MK_EXEC_RULE mc in
+  fun execth mc ->
     fun codelen localvars template core_tac prep ilist ->
       (* Rewrite 'LENGTH ..._mc = ..' *)
       let _,template = dest_eq(concl(REWRITE_CONV[fst execth] template)) in

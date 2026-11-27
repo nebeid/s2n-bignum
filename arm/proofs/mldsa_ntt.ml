@@ -708,7 +708,7 @@ let ntt_zetas_layer67 = define
 (* ------------------------------------------------------------------------- *)
 
 let MLDSA_NTT_CORRECT = prove
- (`!a z_012345 z_67 (zetas_012345:int32 list) (zetas_67:int32 list) x pc.
+ (`forall a z_012345 z_67 (zetas_012345:int32 list) (zetas_67:int32 list) x pc.
       ALL (nonoverlapping (a,1024))
           [(word pc,0x920); (z_012345,576); (z_67,1536)]
       ==> ensures arm
@@ -717,14 +717,14 @@ let MLDSA_NTT_CORRECT = prove
                 C_ARGUMENTS [a; z_012345; z_67] s /\
                 wordlist_from_memory(z_012345,144) s = zetas_012345 /\
                 wordlist_from_memory(z_67,384) s = zetas_67 /\
-                !i. i < 256
+                forall i. i < 256
                     ==> read(memory :> bytes32(word_add a (word(4 * i)))) s =
                         x i)
            (\s. read PC s = word(pc + 0x908) /\
                 (zetas_012345 = MAP iword ntt_zetas_layer012345 /\
                  zetas_67 = MAP iword ntt_zetas_layer67 /\
-                 (!i. i < 256 ==> abs(ival(x i)) <= &8380416)
-                 ==> !i. i < 256
+                 (forall i. i < 256 ==> abs(ival(x i)) <= &8380416)
+                 ==> forall i. i < 256
                          ==> let zi =
                         read(memory :> bytes32(word_add a (word(4 * i)))) s in
                         (ival zi == arm_mldsa_forward_ntt (ival o x) i) (mod &8380417) /\
@@ -794,31 +794,13 @@ let MLDSA_NTT_CORRECT = prove
   CONV_TAC(EXPAND_CASES_CONV THENC ONCE_DEPTH_CONV NUM_MULT_CONV) THEN
   ASM_REWRITE_TAC[I_THM; WORD_ADD_0] THEN DISCARD_STATE_TAC "s1959" THEN
 
-  W(fun (asl,w) ->
-    let lfn = PROCESS_BOUND_ASSUMPTIONS
-      (CONJUNCTS(tryfind (CONV_RULE EXPAND_CASES_CONV o snd) asl))
-    and asms =
-      map snd (filter (is_local_definition [arm_mldsa_barmul] o concl o snd) asl) in
-    let lfn' = LOCAL_CONGBOUND_RULE lfn (rev asms) in
-
-    REPEAT(W(fun (asl,w) ->
-      if length(conjuncts w) > 3 then CONJ_TAC else NO_TAC)) THEN
-
-    W(MP_TAC o ASM_CONGBOUND_RULE lfn' o
-        rand o lhand o rator o lhand o snd) THEN
-   (MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
-     [MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] INT_CONG_TRANS) THEN
-      CONV_TAC(ONCE_DEPTH_CONV ARM_MLDSA_FORWARD_NTT_CONV) THEN
-      REWRITE_TAC[GSYM INT_REM_EQ; o_THM] THEN CONV_TAC INT_REM_DOWN_CONV THEN
-      REWRITE_TAC[INT_REM_EQ] THEN INT_LINEAR_CONG_TAC;
-      MATCH_MP_TAC(INT_ARITH
-       `l':int <= l /\ u <= u'
-        ==> l <= x /\ x <= u ==> l' <= x /\ x <= u'`) THEN
-      CONV_TAC INT_REDUCE_CONV])));;
+  CONGBOUND_NTT_TAC
+    CONGBOUND_LFN_BOUNDED [arm_mldsa_barmul] CONGBOUND_SPLIT_ARM ALL_TAC
+    ARM_MLDSA_FORWARD_NTT_CONV);;
 
 (*** Subroutine form, somewhat messy elaboration of the usual wrapper ***)
 let MLDSA_NTT_SUBROUTINE_CORRECT = prove
- (`!a z_012345 z_67 zetas_012345 zetas_67 x pc stackpointer returnaddress.
+ (`forall a z_012345 z_67 zetas_012345 zetas_67 x pc stackpointer returnaddress.
       aligned 16 stackpointer /\
       ALLPAIRS nonoverlapping
        [(a,1024); (word_sub stackpointer (word 64),64)]
@@ -832,14 +814,14 @@ let MLDSA_NTT_SUBROUTINE_CORRECT = prove
                 C_ARGUMENTS [a; z_012345; z_67] s /\
                 wordlist_from_memory(z_012345,144) s:int32 list = zetas_012345 /\
                 wordlist_from_memory(z_67,384) s:int32 list = zetas_67 /\
-                !i. i < 256
+                forall i. i < 256
                     ==> read(memory :> bytes32(word_add a (word(4 * i)))) s =
                         x i)
            (\s. read PC s = returnaddress /\
                 (zetas_012345 = MAP iword ntt_zetas_layer012345 /\
                  zetas_67 = MAP iword ntt_zetas_layer67 /\
-                 (!i. i < 256 ==> abs(ival(x i)) <= &8380416)
-                 ==> !i. i < 256
+                 (forall i. i < 256 ==> abs(ival(x i)) <= &8380416)
+                 ==> forall i. i < 256
                          ==> let zi =
                         read(memory :> bytes32(word_add a (word(4 * i)))) s in
                         (ival zi == arm_mldsa_forward_ntt (ival o x) i) (mod &8380417) /\

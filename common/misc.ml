@@ -353,6 +353,7 @@ let VAL_BOUND_128 = prove
 
 (* TODO: move to HOL Light *)
 new_type_abbrev("int256",`:(256)word`);;
+new_type_abbrev("int512",`:(512)word`);;
 
 let VAL_BOUND_256 = prove
   (`!x:int256. val x < 2 EXP 256`,
@@ -1259,12 +1260,15 @@ let ASSEMBLER_SIMPLIFY_TAC =
   let pth = prove
    (`!a b. a < a + bitval b <=> b`,
     REPEAT GEN_TAC THEN ASM_CASES_TAC `b:bool` THEN
-    ASM_REWRITE_TAC[BITVAL_CLAUSES] THEN ARITH_TAC) in
+    ASM_REWRITE_TAC[BITVAL_CLAUSES] THEN ARITH_TAC)
+  and t_tm = `T` and nf_tm = `~F` in
   (fun (asl,w) ->
     (* filter assumptions of form 'e = e' because it can make asm_rewrite
-       tactics in ASSEMBLER_SIMPLIFY_TAC run forever *)
+       tactics in ASSEMBLER_SIMPLIFY_TAC run forever, and likewise T and ~F,
+       which give the rewrites T = T and F = F *)
     let asl = filter (fun (_,th) ->
-      let c = concl th in not (is_eq c) || (lhs c <> rhs c)) asl in
+      let c = concl th in
+      (not (is_eq c) || (lhs c <> rhs c)) && c <> t_tm && c <> nf_tm) asl in
     GEN_REWRITE_TAC (LAND_CONV o ONCE_DEPTH_CONV) !extra_early_rewrite_rules
       (asl,w)) THEN
   ASM_REWRITE_TAC[WORD_XOR_REFL; WORD_ADD_0; WORD_AND_REFL; WORD_OR_REFL;
@@ -1367,20 +1371,37 @@ let DEABBREV_TAC tm =
     REPEAT(FIRST_X_ASSUM(SUBST_ALL_TAC o check (sfn o concl)));;
 
 (* ------------------------------------------------------------------------- *)
-(* A slight help for efficiency of justification in some cases.              *)
+(* Normalize context facts and retain their original proofs for restoration. *)
 (* ------------------------------------------------------------------------- *)
 
+(* CLARIFY_TAC replaces each assumption Gamma |- H by H |- H, keeping the    *)
+(* labels, their order and the target. For example, the assumption           *)
+(*                                                                           *)
+(*   (x = 3 /\ y = 5) |- x = 3                                               *)
+(*                                                                           *)
+(* becomes x = 3 |- x = 3, so later tactics no longer see y = 5. This is     *)
+(* sound because the justification restores each Gamma: it instantiates      *)
+(* each original theorem Gamma |- H and uses PROVE_HYP to replace the        *)
+(* hypothesis H of the proved theorem by Gamma. Unused assumptions add no    *)
+(* hypotheses to the result.                                                 *)
+
 let (CLARIFY_TAC:tactic) =
-  let rec REASSUME oldasms th =
-    match oldasms with
-     [(l,oth)] -> LABEL_TAC l th
-    | (l,oth)::oasms ->
-        CONJUNCTS_THEN2 (LABEL_TAC l) (REASSUME oasms) th
-    | [] -> failwith "CLARIFY_TAC: sanity check" in
   fun ((asl,w) as gl) ->
     if asl = [] then ALL_TAC gl else
-    (POP_ASSUM_LIST(MP_TAC o end_itlist CONJ o rev) THEN
-     DISCH_THEN(REASSUME (rev asl))) gl;;
+    (* Skip theorems that are already H |- H, since PROVE_HYP would only
+       replace H by H. The test uses pointer equality (==). A theorem
+       whose hypothesis equals its conclusion but is a different term
+       object is kept; that only misses an optimization and does not
+       affect correctness, so there is no need to use aconv here. *)
+    let proofs = filter
+      (fun th -> match hyp th with
+         | [h] when h == concl th -> false
+         | _ -> true) (map snd asl) in
+    null_meta,
+    [map (fun (label,th) -> label,ASSUME(concl th)) asl,w],
+    (fun inst [th] ->
+      itlist (fun ath -> PROVE_HYP (INSTANTIATE_ALL inst ath))
+        proofs th);;
 
 (* ------------------------------------------------------------------------- *)
 (* Apply cacheing (memoization) to arbitrary function with naive assoc list. *)

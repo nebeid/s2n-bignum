@@ -1088,7 +1088,7 @@ let qdata_full = define
     -- &20257; &7756; &23132]`;;
 
 let MLKEM_INTT_CORRECT = prove
-  (`!a zetas (zetas_list:int16 list) x pc.
+  (`forall a zetas (zetas_list:int16 list) x pc.
     aligned 32 a /\
     aligned 32 zetas /\
     nonoverlapping (word pc, 3341) (a, 512) /\
@@ -1099,9 +1099,9 @@ let MLKEM_INTT_CORRECT = prove
               read RIP s = word pc /\
               C_ARGUMENTS [a; zetas] s /\
               wordlist_from_memory(zetas, 624) s = MAP (iword: int -> 16 word) qdata_full /\
-              (!i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
+              (forall i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
           (\s. read RIP s = word(pc + 3341) /\
-              (!i. i < 256
+              (forall i. i < 256
                         ==> let zi =
                       read(memory :> bytes16(word_add a (word(2 * i)))) s in
                       (ival zi == avx2_inverse_ntt (ival o x) i) (mod &3329) /\
@@ -1210,30 +1210,13 @@ let MLKEM_INTT_CORRECT = prove
   CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   REWRITE_TAC[GSYM CONJ_ASSOC] THEN
 
-  W(fun (asl,w) ->
-    let lfn = undefined
-    and asms =
-      map snd (filter (is_local_definition [ntt_montmul; barred_x86] o concl o snd) asl) in
-    let lfn' = LOCAL_CONGBOUND_RULE lfn (rev asms) in
-
-    REPEAT(GEN_REWRITE_TAC I
-     [TAUT `p /\ q /\ r /\ s <=> (p /\ q /\ r) /\ s`] THEN CONJ_TAC) THEN
-
-    W(MP_TAC o ASM_CONGBOUND_RULE lfn' o rand o lhand o rator o lhand o snd) THEN
-   (MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
-   [REWRITE_TAC[INVERSE_MOD_CONV `inverse_mod 3329 65536`] THEN
-    MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] INT_CONG_TRANS) THEN
-    CONV_TAC(ONCE_DEPTH_CONV AVX2_INVERSE_NTT_CONV) THEN
-    REWRITE_TAC[GSYM INT_REM_EQ; o_THM] THEN CONV_TAC INT_REM_DOWN_CONV THEN
-    REWRITE_TAC[INT_REM_EQ] THEN INT_LINEAR_CONG_TAC;
-    MATCH_MP_TAC(INT_ARITH
-     `l':int <= l /\ u <= u'
-      ==> l <= x /\ x <= u ==> l' <= x /\ x <= u'`) THEN
-    CONV_TAC INT_REDUCE_CONV]))
-);;
+  CONGBOUND_NTT_TAC
+    CONGBOUND_LFN_EMPTY [ntt_montmul; barred_x86] CONGBOUND_SPLIT_X86
+    (REWRITE_TAC[INVERSE_MOD_CONV `inverse_mod 3329 65536`])
+    AVX2_INVERSE_NTT_CONV);;
 
 let MLKEM_INTT_NOIBT_SUBROUTINE_CORRECT  = prove
-  (`!a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
+  (`forall a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
     aligned 32 a /\
     aligned 32 zetas /\
     nonoverlapping (word pc, LENGTH mlkem_intt_tmc) (a, 512) /\
@@ -1248,10 +1231,10 @@ let MLKEM_INTT_NOIBT_SUBROUTINE_CORRECT  = prove
               read (memory :> bytes64 stackpointer) s = returnaddress /\
               C_ARGUMENTS [a; zetas] s /\
               wordlist_from_memory(zetas, 624) s = MAP (iword: int -> 16 word) qdata_full /\
-              (!i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
+              (forall i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
           (\s. read RIP s = returnaddress /\
                read RSP s = word_add stackpointer (word 8) /\
-              (!i. i < 256
+              (forall i. i < 256
                         ==> let zi =
                       read(memory :> bytes16(word_add a (word(2 * i)))) s in
                       (ival zi == avx2_inverse_ntt (ival o x) i) (mod &3329) /\
@@ -1263,7 +1246,7 @@ let MLKEM_INTT_NOIBT_SUBROUTINE_CORRECT  = prove
   X86_PROMOTE_RETURN_NOSTACK_TAC mlkem_intt_tmc (CONV_RULE TWEAK_CONV MLKEM_INTT_CORRECT));;
 
 let MLKEM_INTT_SUBROUTINE_CORRECT  = prove
-  (`!a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
+  (`forall a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
     aligned 32 a /\
     aligned 32 zetas /\
     nonoverlapping (word pc, LENGTH mlkem_intt_mc) (a, 512) /\
@@ -1278,10 +1261,10 @@ let MLKEM_INTT_SUBROUTINE_CORRECT  = prove
               read (memory :> bytes64 stackpointer) s = returnaddress /\
               C_ARGUMENTS [a; zetas] s /\
               wordlist_from_memory(zetas, 624) s = MAP (iword: int -> 16 word) qdata_full /\
-              (!i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
+              (forall i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
           (\s. read RIP s = returnaddress /\
                read RSP s = word_add stackpointer (word 8) /\
-              (!i. i < 256
+              (forall i. i < 256
                         ==> let zi =
                       read(memory :> bytes16(word_add a (word(2 * i)))) s in
                       (ival zi == avx2_inverse_ntt (ival o x) i) (mod &3329) /\
@@ -1306,7 +1289,7 @@ let mlkem_intt_windows_tmc = define_trimmed
 let MLKEM_INTT_WINDOWS_TMC_EXEC = X86_MK_EXEC_RULE mlkem_intt_windows_tmc;;
 
 let MLKEM_INTT_NOIBT_WINDOWS_SUBROUTINE_CORRECT  = prove
-  (`!a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
+  (`forall a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
     aligned 32 a /\
     aligned 32 zetas /\
     nonoverlapping (word pc, LENGTH mlkem_intt_windows_tmc) (a, 512) /\
@@ -1323,10 +1306,10 @@ let MLKEM_INTT_NOIBT_WINDOWS_SUBROUTINE_CORRECT  = prove
               read (memory :> bytes64 stackpointer) s = returnaddress /\
               WINDOWS_C_ARGUMENTS [a; zetas] s /\
               wordlist_from_memory(zetas, 624) s = MAP (iword: int -> 16 word) qdata_full /\
-              (!i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
+              (forall i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
           (\s. read RIP s = returnaddress /\
                read RSP s = word_add stackpointer (word 8) /\
-              (!i. i < 256
+              (forall i. i < 256
                         ==> let zi =
                       read(memory :> bytes16(word_add a (word(2 * i)))) s in
                       (ival zi == avx2_inverse_ntt (ival o x) i) (mod &3329) /\
@@ -1437,7 +1420,7 @@ let MLKEM_INTT_NOIBT_WINDOWS_SUBROUTINE_CORRECT  = prove
   REPEAT CONJ_TAC THEN CONV_TAC WORD_BLAST);;
 
 let MLKEM_INTT_WINDOWS_SUBROUTINE_CORRECT  = prove
-  (`!a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
+  (`forall a zetas (zetas_list:int16 list) x pc stackpointer returnaddress.
     aligned 32 a /\
     aligned 32 zetas /\
     nonoverlapping (word pc, LENGTH mlkem_intt_windows_mc) (a, 512) /\
@@ -1454,10 +1437,10 @@ let MLKEM_INTT_WINDOWS_SUBROUTINE_CORRECT  = prove
               read (memory :> bytes64 stackpointer) s = returnaddress /\
               WINDOWS_C_ARGUMENTS [a; zetas] s /\
               wordlist_from_memory(zetas, 624) s = MAP (iword: int -> 16 word) qdata_full /\
-              (!i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
+              (forall i. i < 256 ==> read(memory :> bytes16(word_add a (word(2 * i)))) s = x i))
           (\s. read RIP s = returnaddress /\
                read RSP s = word_add stackpointer (word 8) /\
-              (!i. i < 256
+              (forall i. i < 256
                         ==> let zi =
                       read(memory :> bytes16(word_add a (word(2 * i)))) s in
                       (ival zi == avx2_inverse_ntt (ival o x) i) (mod &3329) /\

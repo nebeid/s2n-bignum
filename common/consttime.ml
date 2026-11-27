@@ -34,6 +34,91 @@ find_stack_access_size `MAYCHANGE [memory :> bytes (stackpointer,264)]`;;
 find_stack_access_size `MAYCHANGE [memory :> bytes(z,8 * 8);
                     memory :> bytes(word_sub stackpointer (word 224),224)]`;;
 
+(* Parse a C buffer-size expression into a term of :num type. Besides
+   numerals and variables it may use parentheses, max(a,b) and the binary
+   operators + - * and / (as DIV), with the precedences of C:
+   - + and - bind loosest and associate to the left, as do * and /;
+   - if the expression has no '/', a product is split at its first '*', so
+     "a*b*c" comes out the way HOL Light writes it, a * (b * c);
+   - if it has a '/' anywhere, * and / associate to the left, as in C:
+     "a/b*c" gives (a DIV b) * c and "a*b*c/d" gives ((a * b) * c) DIV d.
+   A missing operand fails as malformed. (Merged from upstream main's version
+   and the +, -, max and parentheses support of jargh/safetynet.) *)
+let elemsz_to_hol c_var_to_hol (s:string): term =
+  (* The first or last index of a character of cs in str, outside parentheses. *)
+  let find_op last (str:string) cs =
+    let n = String.length str in
+    let rec go i depth found =
+      if i >= n then found else
+      match String.get str i with
+      | '(' -> go (i + 1) (depth + 1) found
+      | ')' -> go (i + 1) (depth - 1) found
+      | c -> if depth = 0 && mem c cs then
+               (if last then go (i + 1) depth (Some i) else Some i)
+             else go (i + 1) depth found in
+    go 0 0 None in
+  let has_div = String.contains s '/' in
+  let rec parse (s:string): term =
+    let s = String.trim s in
+    let s = if starts_with ">=" s
+      then String.trim (String.sub s 2 (String.length s - 2)) else s in
+    let l = String.length s in
+    let split =
+      match find_op true s ['+';'-'] with
+      | Some i -> Some i
+      | None ->
+          if has_div then find_op true s ['*';'/']
+          else find_op false s ['*'] in
+    match split with
+    | Some idx ->
+        if idx = 0 || idx = l - 1 then
+          failwith ("elemsz_to_hol: malformed expression: " ^ s)
+        else
+          let expr_lhs = String.sub s 0 idx in
+          let expr_rhs = String.sub s (idx+1) (l - idx - 1) in
+          let op = match String.get s idx with
+            | '/' -> "DIV"
+            | c -> String.make 1 c in
+          mk_binary op (parse expr_lhs, parse expr_rhs)
+    | None ->
+        if l > 2 && String.get s 0 = '(' && String.get s (l - 1) = ')' then
+          parse (String.sub s 1 (l - 2))
+        else if starts_with "max(" s && l > 5 && String.get s (l - 1) = ')' then
+          let args = String.sub s 4 (l - 5) in
+          (match find_op false args [','] with
+           | Some i ->
+               let a = String.sub args 0 i
+               and b = String.sub args (i + 1) (String.length args - i - 1) in
+               mk_binary "MAX" (parse a, parse b)
+           | None -> failwith ("elemsz_to_hol: cannot parse " ^ s))
+        else
+          try mk_small_numeral (int_of_string s)
+          with Failure _ ->
+            let v = c_var_to_hol s in
+            match dest_type (type_of v) with
+            | ("num",_) -> v
+            | _ -> (* word ty *) mk_icomb (`val:(N)word->num`,v) in
+  parse s;;
+
+let () =
+  let test_var s =
+    assoc s ["len_bits",`len_bits:int64`; "k",`k:int64`;
+             "a",`a:num`; "b",`b:num`; "c",`c:num`; "d",`d:num`] in
+  let parse = elemsz_to_hol test_var in
+  assert (parse "a*b" = `a * b`);
+  assert (parse "a*b*c" = `a * (b * c)`);
+  assert (parse ">=3*k" = `3 * val (k:int64)`);
+  assert (parse "len_bits/8" = `val (len_bits:int64) DIV 8`);
+  assert (parse "a/b/c" = `(a DIV b) DIV c`);
+  assert (parse "a*b/c" = `(a * b) DIV c`);
+  assert (parse "a/b*c" = `(a DIV b) * c`);
+  assert (parse "a*b*c/d" = `((a * b) * c) DIV d`);
+  assert (parse "12*(k/4-1)" = `12 * (val (k:int64) DIV 4 - 1)`);
+  assert (parse ">=2*max(a,b)" = `2 * MAX a b`);
+  assert (parse "a+b-c" = `(a + b) - c`);
+  assert (forall (fun s -> not (can parse s))
+                 ["*a"; "a*"; "a**b"; "/a"; "a/"; "a//b"; "a*/b"]);;
+
 (* Create a safety spec. This returns a safety spec using ensures, as well
    as the universally quantified variables that are public information.
 
@@ -149,56 +234,6 @@ let gen_mk_safety_spec
       Some (find_term find_eq_returnaddress fnspec_precond)
     with Failure _ -> None in
 
-  (* An expression s to a term of :num type. Besides numerals, variables and
-     max(a,b), it may use parentheses and the binary operators + - * and /
-     (as DIV), with the precedences and left associativity of C. *)
-  let rec elemsz_to_hol (s:string): term =
-    let s = String.trim s in
-    let s = if starts_with ">=" s
-      then String.trim (String.sub s 2 (String.length s - 2)) else s in
-    let l = String.length s in
-
-    (* The index of the last of the characters cs in str outside parentheses *)
-    let find_op (str:string) cs =
-      let rec go i depth =
-        if i < 0 then None else
-        match String.get str i with
-        | ')' -> go (i - 1) (depth + 1)
-        | '(' -> go (i - 1) (depth - 1)
-        | c -> if depth = 0 && mem c cs then Some i else go (i - 1) depth in
-      go (String.length str - 1) 0 in
-
-    let op_idx = match find_op s ['+';'-'] with
-      | None -> find_op s ['*';'/']
-      | idx -> idx in
-
-    match op_idx with
-    | Some idx ->
-      let expr_lhs = String.sub s 0 idx in
-      let expr_rhs = String.sub s (idx+1) (l - idx - 1) in
-      let op = match String.get s idx with
-        | '/' -> "DIV"
-        | c -> String.make 1 c in
-      mk_binary op (elemsz_to_hol expr_lhs, elemsz_to_hol expr_rhs)
-    | None ->
-     if l > 2 && String.get s 0 = '(' && String.get s (l - 1) = ')' then
-       elemsz_to_hol (String.sub s 1 (l - 2))
-     else if starts_with "max(" s && l > 5 && String.get s (l - 1) = ')' then
-       let args = String.sub s 4 (l - 5) in
-       (match find_op args [','] with
-        | Some i ->
-          let a = String.sub args 0 i
-          and b = String.sub args (i + 1) (String.length args - i - 1) in
-          mk_binary "MAX" (elemsz_to_hol a, elemsz_to_hol b)
-        | None -> failwith ("elemsz_to_hol: cannot parse " ^ s))
-     else
-     (try mk_small_numeral (int_of_string s)
-      with Failure _ ->
-        let v = c_var_to_hol s in
-        match dest_type (type_of v) with
-        | ("num",_) -> v
-        | _ -> (* word ty *) mk_icomb (`val:(N)word->num`,v)) in
-
   (* memreads/writes without stackpointer and pc; (base pointer, size) list. *)
   let (memreads:(term*term)list), (memwrites:(term*term)list) =
     let fn =
@@ -206,7 +241,9 @@ let gen_mk_safety_spec
         c_mem_addr_to_hol (c_var_to_hol c_varname),
         (try mk_small_numeral (elemty_size * int_of_string range)
          with Failure _ ->
-           mk_binary "*" (elemsz_to_hol range, mk_small_numeral elemty_size))) in
+           mk_binary "*"
+             (elemsz_to_hol c_var_to_hol range,
+              mk_small_numeral elemty_size))) in
 
     map fn (meminputs @ memoutputs @ memtemps),
     map fn (memoutputs @ memtemps) in

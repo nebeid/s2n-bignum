@@ -414,7 +414,7 @@ let ntt_zetas_layer56 = define
 (* ------------------------------------------------------------------------- *)
 
 let MLKEM_NTT_CORRECT = prove
- (`!a z_01234 z_56 (zetas_01234:int16 list) (zetas_56:int16 list) x pc.
+ (`forall a z_01234 z_56 (zetas_01234:int16 list) (zetas_56:int16 list) x pc.
       ALL (nonoverlapping (a,512))
           [(word pc,0x504); (z_01234,160); (z_56,768)]
       ==> ensures arm
@@ -423,14 +423,14 @@ let MLKEM_NTT_CORRECT = prove
                 C_ARGUMENTS [a; z_01234; z_56] s /\
                 wordlist_from_memory(z_01234,80) s = zetas_01234 /\
                 wordlist_from_memory(z_56,384) s = zetas_56 /\
-                !i. i < 256
+                forall i. i < 256
                     ==> read(memory :> bytes16(word_add a (word(2 * i)))) s =
                         x i)
            (\s. read PC s = word(pc + 0x4ec) /\
                 (zetas_01234 = MAP iword ntt_zetas_layer01234 /\
                  zetas_56 = MAP iword ntt_zetas_layer56 /\
-                 (!i. i < 256 ==> abs(ival(x i)) <= &8191)
-                 ==> !i. i < 256
+                 (forall i. i < 256 ==> abs(ival(x i)) <= &8191)
+                 ==> forall i. i < 256
                          ==> let zi =
                         read(memory :> bytes16(word_add a (word(2 * i)))) s in
                         (ival zi == forward_ntt (ival o x) i) (mod &3329) /\
@@ -505,32 +505,14 @@ let MLKEM_NTT_CORRECT = prove
 
   (*** Perform congruence and bound propagation and finish ***)
 
-  W(fun (asl,w) ->
-    let lfn = PROCESS_BOUND_ASSUMPTIONS
-      (CONJUNCTS(tryfind (CONV_RULE EXPAND_CASES_CONV o snd) asl))
-    and asms =
-      map snd (filter (is_local_definition [barmul] o concl o snd) asl) in
-    let lfn' = LOCAL_CONGBOUND_RULE lfn (rev asms) in
-
-    REPEAT(W(fun (asl,w) ->
-      if length(conjuncts w) > 3 then CONJ_TAC else NO_TAC)) THEN
-
-    W(MP_TAC o ASM_CONGBOUND_RULE lfn' o
-        rand o lhand o rator o lhand o snd) THEN
-   (MATCH_MP_TAC MONO_AND THEN CONJ_TAC THENL
-     [MATCH_MP_TAC(REWRITE_RULE[IMP_CONJ_ALT] INT_CONG_TRANS) THEN
-      CONV_TAC(ONCE_DEPTH_CONV FORWARD_NTT_CONV) THEN
-      REWRITE_TAC[GSYM INT_REM_EQ; o_THM] THEN CONV_TAC INT_REM_DOWN_CONV THEN
-      REWRITE_TAC[INT_REM_EQ] THEN INT_LINEAR_CONG_TAC;
-      MATCH_MP_TAC(INT_ARITH
-       `l':int <= l /\ u <= u'
-        ==> l <= x /\ x <= u ==> l' <= x /\ x <= u'`) THEN
-      CONV_TAC INT_REDUCE_CONV])));;
+  CONGBOUND_NTT_TAC
+    CONGBOUND_LFN_BOUNDED [barmul] CONGBOUND_SPLIT_ARM ALL_TAC
+    FORWARD_NTT_CONV);;
 
 (*** Subroutine form, somewhat messy elaboration of the usual wrapper ***)
 
 let MLKEM_NTT_SUBROUTINE_CORRECT = prove
- (`!a z_01234 z_56 zetas_01234 zetas_56 x pc stackpointer returnaddress.
+ (`forall a z_01234 z_56 zetas_01234 zetas_56 x pc stackpointer returnaddress.
       aligned 16 stackpointer /\
       ALLPAIRS nonoverlapping
        [(a,512); (word_sub stackpointer (word 64),64)]
@@ -544,14 +526,14 @@ let MLKEM_NTT_SUBROUTINE_CORRECT = prove
                 C_ARGUMENTS [a; z_01234; z_56] s /\
                 wordlist_from_memory(z_01234,80) s:int16 list = zetas_01234 /\
                 wordlist_from_memory(z_56,384) s:int16 list = zetas_56 /\
-                !i. i < 256
+                forall i. i < 256
                     ==> read(memory :> bytes16(word_add a (word(2 * i)))) s =
                         x i)
            (\s. read PC s = returnaddress /\
                 (zetas_01234 = MAP iword ntt_zetas_layer01234 /\
                  zetas_56 = MAP iword ntt_zetas_layer56 /\
-                 (!i. i < 256 ==> abs(ival(x i)) <= &8191)
-                 ==> !i. i < 256
+                 (forall i. i < 256 ==> abs(ival(x i)) <= &8191)
+                 ==> forall i. i < 256
                          ==> let zi =
                         read(memory :> bytes16(word_add a (word(2 * i)))) s in
                         (ival zi == forward_ntt (ival o x) i) (mod &3329) /\

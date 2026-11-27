@@ -1271,7 +1271,7 @@ let pmulaccred1_k3 = define
      (&(inverse_mod 3329 65536) * pmulacc1_k3 a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2) rem &3329`;;
 
 let MLKEM_BASEMUL_K3_CORRECT = prove(
-  `!src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc.
+  `forall src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc.
         aligned 32 src1 /\
         aligned 32 src2 /\
         aligned 32 src2t /\
@@ -1282,55 +1282,55 @@ let MLKEM_BASEMUL_K3_CORRECT = prove(
               (\s. bytes_loaded s (word pc) (BUTLAST mlkem_basemul_k3_tmc) /\
                    read RIP s = word pc /\
                    C_ARGUMENTS [dst; src1; src2; src2t] s /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 2*i)))) s = a0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 32 + 2*i)))) s = b0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 2*i)))) s = c0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 32 + 2*i)))) s = d0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (32*j + 2*i)))) s = dz0 i j) /\
                              
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 2*i)))) s = a1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 32 + 2*i)))) s = b1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 2*i)))) s = c1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 32 + 2*i)))) s = d1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (256 + 32*j + 2*i)))) s = dz1 i j) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 2*i)))) s = a2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 32 + 2*i)))) s = b2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 2*i)))) s = c2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 32 + 2*i)))) s = d2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (512 + 32*j + 2*i)))) s = dz2 i j))
               (\s. read RIP s = word (pc + 3852) /\
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1346,7 +1346,7 @@ let MLKEM_BASEMUL_K3_CORRECT = prove(
                                                (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j+1 in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1362,7 +1362,7 @@ let MLKEM_BASEMUL_K3_CORRECT = prove(
                                                    (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> abs(ival(a0 i j)) <= &2 pow 12  /\
                             abs(ival(b0 i j)) <= &2 pow 12  /\
                             abs(ival(a1 i j)) <= &2 pow 12  /\
@@ -1429,15 +1429,11 @@ let MLKEM_BASEMUL_K3_CORRECT = prove(
   REWRITE_TAC[pmulaccred0_k3; pmulacc0_k3; pmul0; pmulaccred0_odd_k3;
               pmulacc0_odd_k3; pmul0_odd; pmulaccred1_k3; pmulacc1_k3; pmul1] THEN
   STRIP_TAC THEN
-  ASSUM_LIST((fun ths -> W(MP_TAC o CONJUNCT1 o GEN_CONGBOUND_RULE ths o
-    rand o lhand o rator o snd))) THEN
-  REWRITE_TAC[GSYM INT_REM_EQ] THEN CONV_TAC INT_REM_DOWN_CONV THEN
-  MATCH_MP_TAC EQ_IMP THEN AP_TERM_TAC THEN AP_THM_TAC THEN AP_TERM_TAC THEN
-  CONV_TAC INT_RING
+  CONGBOUND_INT_RING_TAC
 );;
 
 let MLKEM_BASEMUL_K3_NOIBT_SUBROUTINE_CORRECT = prove(
-  `!src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
+  `forall src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
         aligned 32 src1 /\
         aligned 32 src2 /\
         aligned 32 src2t /\
@@ -1451,56 +1447,56 @@ let MLKEM_BASEMUL_K3_NOIBT_SUBROUTINE_CORRECT = prove(
                    read RSP s = stackpointer /\
                    read (memory :> bytes64 stackpointer) s = returnaddress /\
                    C_ARGUMENTS [dst; src1; src2; src2t] s /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 2*i)))) s = a0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 32 + 2*i)))) s = b0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 2*i)))) s = c0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 32 + 2*i)))) s = d0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (32*j + 2*i)))) s = dz0 i j) /\
                              
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 2*i)))) s = a1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 32 + 2*i)))) s = b1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 2*i)))) s = c1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 32 + 2*i)))) s = d1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (256 + 32*j + 2*i)))) s = dz1 i j) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 2*i)))) s = a2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 32 + 2*i)))) s = b2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 2*i)))) s = c2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 32 + 2*i)))) s = d2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (512 + 32*j + 2*i)))) s = dz2 i j))
               (\s. read RIP s = returnaddress /\
                    read RSP s = word_add stackpointer (word 8) /\
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1516,7 +1512,7 @@ let MLKEM_BASEMUL_K3_NOIBT_SUBROUTINE_CORRECT = prove(
                                                (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j+1 in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1532,7 +1528,7 @@ let MLKEM_BASEMUL_K3_NOIBT_SUBROUTINE_CORRECT = prove(
                                                    (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> abs(ival(a0 i j)) <= &2 pow 12  /\
                             abs(ival(b0 i j)) <= &2 pow 12  /\
                             abs(ival(a1 i j)) <= &2 pow 12  /\
@@ -1550,7 +1546,7 @@ let MLKEM_BASEMUL_K3_NOIBT_SUBROUTINE_CORRECT = prove(
   X86_PROMOTE_RETURN_NOSTACK_TAC mlkem_basemul_k3_tmc MLKEM_BASEMUL_K3_CORRECT);;
 
 let MLKEM_BASEMUL_K3_SUBROUTINE_CORRECT = prove(
-  `!src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
+  `forall src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
         aligned 32 src1 /\
         aligned 32 src2 /\
         aligned 32 src2t /\
@@ -1564,56 +1560,56 @@ let MLKEM_BASEMUL_K3_SUBROUTINE_CORRECT = prove(
                    read RSP s = stackpointer /\
                    read (memory :> bytes64 stackpointer) s = returnaddress /\
                    C_ARGUMENTS [dst; src1; src2; src2t] s /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 2*i)))) s = a0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 32 + 2*i)))) s = b0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 2*i)))) s = c0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 32 + 2*i)))) s = d0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (32*j + 2*i)))) s = dz0 i j) /\
                              
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 2*i)))) s = a1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 32 + 2*i)))) s = b1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 2*i)))) s = c1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 32 + 2*i)))) s = d1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (256 + 32*j + 2*i)))) s = dz1 i j) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 2*i)))) s = a2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 32 + 2*i)))) s = b2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 2*i)))) s = c2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 32 + 2*i)))) s = d2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (512 + 32*j + 2*i)))) s = dz2 i j))
               (\s. read RIP s = returnaddress /\
                    read RSP s = word_add stackpointer (word 8) /\
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1629,7 +1625,7 @@ let MLKEM_BASEMUL_K3_SUBROUTINE_CORRECT = prove(
                                                (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j+1 in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1645,7 +1641,7 @@ let MLKEM_BASEMUL_K3_SUBROUTINE_CORRECT = prove(
                                                    (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> abs(ival(a0 i j)) <= &2 pow 12  /\
                             abs(ival(b0 i j)) <= &2 pow 12  /\
                             abs(ival(a1 i j)) <= &2 pow 12  /\
@@ -1676,7 +1672,7 @@ let mlkem_basemul_k3_windows_tmc = define_trimmed
 let mlkem_basemul_k3_windows_tmc_EXEC = X86_MK_EXEC_RULE mlkem_basemul_k3_windows_tmc;;
 
 let MLKEM_BASEMUL_K3_NOIBT_WINDOWS_SUBROUTINE_CORRECT = prove(
-  `!src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
+  `forall src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
         aligned 32 src1 /\
         aligned 32 src2 /\
         aligned 32 src2t /\
@@ -1700,56 +1696,56 @@ let MLKEM_BASEMUL_K3_NOIBT_WINDOWS_SUBROUTINE_CORRECT = prove(
                    read RSP s = stackpointer /\
                    read (memory :> bytes64 stackpointer) s = returnaddress /\
                    WINDOWS_C_ARGUMENTS [dst; src1; src2; src2t] s /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 2*i)))) s = a0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 32 + 2*i)))) s = b0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 2*i)))) s = c0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 32 + 2*i)))) s = d0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (32*j + 2*i)))) s = dz0 i j) /\
                              
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 2*i)))) s = a1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 32 + 2*i)))) s = b1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 2*i)))) s = c1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 32 + 2*i)))) s = d1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (256 + 32*j + 2*i)))) s = dz1 i j) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 2*i)))) s = a2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 32 + 2*i)))) s = b2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 2*i)))) s = c2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 32 + 2*i)))) s = d2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (512 + 32*j + 2*i)))) s = dz2 i j))
               (\s. read RIP s = returnaddress /\
                    read RSP s = word_add stackpointer (word 8) /\
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1765,7 +1761,7 @@ let MLKEM_BASEMUL_K3_NOIBT_WINDOWS_SUBROUTINE_CORRECT = prove(
                                                (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j+1 in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1781,7 +1777,7 @@ let MLKEM_BASEMUL_K3_NOIBT_WINDOWS_SUBROUTINE_CORRECT = prove(
                                                    (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> abs(ival(a0 i j)) <= &2 pow 12  /\
                             abs(ival(b0 i j)) <= &2 pow 12  /\
                             abs(ival(a1 i j)) <= &2 pow 12  /\
@@ -1875,7 +1871,7 @@ let MLKEM_BASEMUL_K3_NOIBT_WINDOWS_SUBROUTINE_CORRECT = prove(
 );;
 
 let MLKEM_BASEMUL_K3_WINDOWS_SUBROUTINE_CORRECT = prove(
-  `!src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
+  `forall src1 src2 src2t dst a0 b0 c0 d0 dz0 a1 b1 c1 d1 dz1 a2 b2 c2 d2 dz2 pc stackpointer returnaddress.
         aligned 32 src1 /\
         aligned 32 src2 /\
         aligned 32 src2t /\
@@ -1899,56 +1895,56 @@ let MLKEM_BASEMUL_K3_WINDOWS_SUBROUTINE_CORRECT = prove(
                    read RSP s = stackpointer /\
                    read (memory :> bytes64 stackpointer) s = returnaddress /\
                    WINDOWS_C_ARGUMENTS [dst; src1; src2; src2t] s /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 2*i)))) s = a0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (64*j + 32 + 2*i)))) s = b0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 2*i)))) s = c0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (64*j + 32 + 2*i)))) s = d0 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (32*j + 2*i)))) s = dz0 i j) /\
                              
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 2*i)))) s = a1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (512 + 64*j + 32 + 2*i)))) s = b1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 2*i)))) s = c1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (512 + 64*j + 32 + 2*i)))) s = d1 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (256 + 32*j + 2*i)))) s = dz1 i j) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 2*i)))) s = a2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src1 (word (1024 + 64*j + 32 + 2*i)))) s = b2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 2*i)))) s = c2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2 (word (1024 + 64*j + 32 + 2*i)))) s = d2 i j) /\
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> read(memory :> bytes16
                              (word_add src2t (word (512 + 32*j + 2*i)))) s = dz2 i j))
               (\s. read RIP s = returnaddress /\
                    read RSP s = word_add stackpointer (word 8) /\
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1964,7 +1960,7 @@ let MLKEM_BASEMUL_K3_WINDOWS_SUBROUTINE_CORRECT = prove(
                                                (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 4
+                   (forall i. i < 16 ==> forall j. j < 4
                         ==> (let j' = 2*j+1 in
                               (abs(ival(a0 i j')) <= &2 pow 12  /\
                                abs(ival(b0 i j')) <= &2 pow 12  /\
@@ -1980,7 +1976,7 @@ let MLKEM_BASEMUL_K3_WINDOWS_SUBROUTINE_CORRECT = prove(
                                                    (ival (a2 i j')) (ival (b2 i j')) (ival (c2 i j')) (ival (d2 i j')) (ival (dz2 i j'))
                                ) (mod &3329)))) /\
 
-                   (!i. i < 16 ==> !j. j < 8
+                   (forall i. i < 16 ==> forall j. j < 8
                         ==> abs(ival(a0 i j)) <= &2 pow 12  /\
                             abs(ival(b0 i j)) <= &2 pow 12  /\
                             abs(ival(a1 i j)) <= &2 pow 12  /\

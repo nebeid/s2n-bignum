@@ -19,7 +19,8 @@ let bytesize = define
   bytesize Doubleword = 32 /\
   bytesize Quadword = 64 /\
   bytesize Word128 = 128 /\
-  bytesize Word256 = 256`;;
+  bytesize Word256 = 256 /\
+  bytesize Word512 = 512`;;
 
 let regsize = define
  `regsize Full_64 = 64 /\
@@ -259,11 +260,29 @@ and YMM11 = define `YMM11 = ZMM11 :> zerotop_256`
 and YMM12 = define `YMM12 = ZMM12 :> zerotop_256`
 and YMM13 = define `YMM13 = ZMM13 :> zerotop_256`
 and YMM14 = define `YMM14 = ZMM14 :> zerotop_256`
-and YMM15 = define `YMM15 = ZMM15 :> zerotop_256`;;
+and YMM15 = define `YMM15 = ZMM15 :> zerotop_256`
+and YMM16 = define `YMM16 = ZMM16 :> zerotop_256`
+and YMM17 = define `YMM17 = ZMM17 :> zerotop_256`
+and YMM18 = define `YMM18 = ZMM18 :> zerotop_256`
+and YMM19 = define `YMM19 = ZMM19 :> zerotop_256`
+and YMM20 = define `YMM20 = ZMM20 :> zerotop_256`
+and YMM21 = define `YMM21 = ZMM21 :> zerotop_256`
+and YMM22 = define `YMM22 = ZMM22 :> zerotop_256`
+and YMM23 = define `YMM23 = ZMM23 :> zerotop_256`
+and YMM24 = define `YMM24 = ZMM24 :> zerotop_256`
+and YMM25 = define `YMM25 = ZMM25 :> zerotop_256`
+and YMM26 = define `YMM26 = ZMM26 :> zerotop_256`
+and YMM27 = define `YMM27 = ZMM27 :> zerotop_256`
+and YMM28 = define `YMM28 = ZMM28 :> zerotop_256`
+and YMM29 = define `YMM29 = ZMM29 :> zerotop_256`
+and YMM30 = define `YMM30 = ZMM30 :> zerotop_256`
+and YMM31 = define `YMM31 = ZMM31 :> zerotop_256`;;
 
 add_component_alias_thms
  [YMM0; YMM1; YMM2; YMM3; YMM4; YMM5; YMM6; YMM7;
-  YMM8; YMM9; YMM10; YMM11; YMM12; YMM13; YMM14; YMM15];;
+    YMM8; YMM9; YMM10; YMM11; YMM12; YMM13; YMM14; YMM15;
+  YMM16; YMM17; YMM18; YMM19; YMM20; YMM21; YMM22; YMM23;
+  YMM24; YMM25; YMM26; YMM27; YMM28; YMM29; YMM30; YMM31];;
 
 let XMM0  = define `XMM0  = YMM0  :> zerotop_128`
 and XMM1  = define `XMM1  = YMM1  :> zerotop_128`
@@ -280,16 +299,36 @@ and XMM11 = define `XMM11 = YMM11 :> zerotop_128`
 and XMM12 = define `XMM12 = YMM12 :> zerotop_128`
 and XMM13 = define `XMM13 = YMM13 :> zerotop_128`
 and XMM14 = define `XMM14 = YMM14 :> zerotop_128`
-and XMM15 = define `XMM15 = YMM15 :> zerotop_128`;;
+and XMM15 = define `XMM15 = YMM15 :> zerotop_128`
+and XMM16 = define `XMM16 = YMM16 :> zerotop_128`
+and XMM17 = define `XMM17 = YMM17 :> zerotop_128`
+and XMM18 = define `XMM18 = YMM18 :> zerotop_128`
+and XMM19 = define `XMM19 = YMM19 :> zerotop_128`
+and XMM20 = define `XMM20 = YMM20 :> zerotop_128`
+and XMM21 = define `XMM21 = YMM21 :> zerotop_128`
+and XMM22 = define `XMM22 = YMM22 :> zerotop_128`
+and XMM23 = define `XMM23 = YMM23 :> zerotop_128`
+and XMM24 = define `XMM24 = YMM24 :> zerotop_128`
+and XMM25 = define `XMM25 = YMM25 :> zerotop_128`
+and XMM26 = define `XMM26 = YMM26 :> zerotop_128`
+and XMM27 = define `XMM27 = YMM27 :> zerotop_128`
+and XMM28 = define `XMM28 = YMM28 :> zerotop_128`
+and XMM29 = define `XMM29 = YMM29 :> zerotop_128`
+and XMM30 = define `XMM30 = YMM30 :> zerotop_128`
+and XMM31 = define `XMM31 = YMM31 :> zerotop_128`;;
 
 add_component_alias_thms
  [XMM0; XMM1; XMM2; XMM3; XMM4; XMM5; XMM6; XMM7;
-  XMM8; XMM9; XMM10; XMM11; XMM12; XMM13; XMM14; XMM15];;
+  XMM8; XMM9; XMM10; XMM11; XMM12; XMM13; XMM14; XMM15;
+  XMM16; XMM17; XMM18; XMM19; XMM20; XMM21; XMM22; XMM23;
+  XMM24; XMM25; XMM26; XMM27; XMM28; XMM29; XMM30; XMM31 ];;
 
-(*** Note that K0 is actually hardwired to all-1s              ***)
-(*** So strictly we should have left it out of the state above ***)
+(*** K0 is an ordinary opmask register, which mask instructions read and
+ *** write. Only its encoding as a write mask (EVEX.aaa = 000) is special,
+ *** meaning no masking (see evex_mask).
+ ***)
 
-let K0 = define `K0:(x86state,(64)word)component = rvalue(word_not(word 0))`;;
+let K0 = define `K0 = maskregisters :> element(word 0)`;;
 let K1 = define `K1 = maskregisters :> element(word 1)`;;
 let K2 = define `K2 = maskregisters :> element(word 2)`;;
 let K3 = define `K3 = maskregisters :> element(word 3)`;;
@@ -297,6 +336,12 @@ let K4 = define `K4 = maskregisters :> element(word 4)`;;
 let K5 = define `K5 = maskregisters :> element(word 5)`;;
 let K6 = define `K6 = maskregisters :> element(word 6)`;;
 let K7 = define `K7 = maskregisters :> element(word 7)`;;
+
+(*** Register the opmask registers like the other registers, so that
+ *** COMPONENT_CANON_CONV can keep facts such as `read K1 s = k` across steps.
+ ***)
+
+add_component_alias_thms [K0; K1; K2; K3; K4; K5; K6; K7];;
 
 (* ------------------------------------------------------------------------- *)
 (* Shorthands for the SSE&AESNI SIMD registers                               *)
@@ -845,19 +890,24 @@ let x86_AND = new_definition
  *** moderately recent extensions.
  ***)
 
+(*** On a zero input the destination is undefined. The "destx" argument
+ *** is the whole 64-bit register even for 32-bit operands, since some
+ *** implementations leave the top half alone and others may clear it.
+ ***)
+
 let x86_BSF = new_definition
- `x86_BSF dest src s =
+ `x86_BSF dest destx src s =
         let x:N word = read src s in
         let z:N word = word(word_ctz x) in
-        ((if x = word 0 then UNDEFINED_VALUES[dest] else dest := (z:N word)) ,,
+        ((if x = word 0 then UNDEFINED_VALUES[destx] else dest := (z:N word)) ,,
          ZF := (val x = 0) ,,
          UNDEFINED_VALUES[CF;OF;SF;PF;AF]) s`;;
 
 let x86_BSR = new_definition
- `x86_BSR dest src s =
+ `x86_BSR dest destx src s =
         let x:N word = read src s in
         let z:N word = word(dimindex(:N) - 1 - word_clz x) in
-        ((if x = word 0 then UNDEFINED_VALUES[dest] else dest := (z:N word)) ,,
+        ((if x = word 0 then UNDEFINED_VALUES[destx] else dest := (z:N word)) ,,
          ZF := (val x = 0) ,,
          UNDEFINED_VALUES[CF;OF;SF;PF;AF]) s`;;
 
@@ -874,6 +924,10 @@ let x86_BSWAP = new_definition
  *** assemblers even support that kind of thing for immediates. So the
  *** dispatch needs to treat different operands differently, unless we
  *** choose to define some more generic "bit" of a state components.
+ *** For now the decoder only accepts a memory operand with an imm8
+ *** bit offset, for which the offset is masked as for a register.
+ *** ZF is unaffected according to Intel but undefined according to
+ *** AMD, so it is undefined here.
  ***)
 
 let x86_BT = new_definition
@@ -882,7 +936,7 @@ let x86_BT = new_definition
         let c = val y MOD dimindex(:N) in
         let b = bit c x in
         (CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`;;
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`;;
 
 let x86_BTC = new_definition
  `x86_BTC dest src s =
@@ -891,7 +945,7 @@ let x86_BTC = new_definition
         let b = bit c x in
         (dest :> bitelement c := ~b ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`;;
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`;;
 
 let x86_BTR = new_definition
  `x86_BTR dest src s =
@@ -900,7 +954,7 @@ let x86_BTR = new_definition
         let b = bit c x in
         (dest :> bitelement c := F ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`;;
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`;;
 
 let x86_BTS = new_definition
  `x86_BTS dest src s =
@@ -909,7 +963,7 @@ let x86_BTS = new_definition
         let b = bit c x in
         (dest :> bitelement c := T ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`;;
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`;;
 
 let x86_CLC = new_definition
  `x86_CLC s =
@@ -1273,6 +1327,20 @@ let x86_PBLENDW = new_definition
      let res = msimd8 fn imm8 x y in
      (dest := res) s`;;
 
+(* SSE (legacy-encoded) PCLMULQDQ: 2-operand form, dest is also src1, 128-bit.
+   Half-selection by imm8 bit0 (src1) / bit4 (src2) matches x86_VPCLMULQDQ;
+   word_pmul carries the carry-less multiply semantics (kept opaque). *)
+let x86_PCLMULQDQ = new_definition
+  `x86_PCLMULQDQ dest src ibyte (s:x86state) =
+      let x:int128 = read dest s
+      and y:int128 = read src s
+      and imm:byte = read ibyte s in
+      let a:int64 = if bit 0 imm then word_subword x (64,64)
+                    else word_subword x (0,64)
+      and b:int64 = if bit 4 imm then word_subword y (64,64)
+                    else word_subword y (0,64) in
+      (dest := (word_pmul a b:128 word)) s`;;
+
 let x86_PCMPGTD = new_definition
   `x86_PCMPGTD dest src s =
     let x = read dest s in
@@ -1366,6 +1434,21 @@ let x86_POP = new_definition
          RSP := p' ,,
          dest := x) s`;;
 
+(* LEAVE = "mov rsp,rbp ; pop rbp".  Tears down the current stack frame: the
+   new RBP is loaded from the 8 bytes at the old RBP (the saved caller frame
+   pointer), and RSP is set to old-RBP + 8.  Modelled as a POP RBP whose stack
+   pointer is RBP rather than RSP.  The load goes through bytes64, as in
+   x86_RET and x86_POP_ALT, so that symbolic simulation can match it with
+   the bytes64 memory facts that PUSH leaves. *)
+let x86_LEAVE = new_definition
+ `x86_LEAVE s =
+        let p = read RBP s in
+        let x = read (memory :> bytes64 p) s in
+        let p' = word_add p (word 8) in
+        (events := CONS (EventLoad (p, 8)) (read events s) ,,
+         RSP := p' ,,
+         RBP := x) s`;;
+
 let x86_POPCNT = new_definition
  `x86_POPCNT dest src s =
     let x:N word = read src s in
@@ -1408,11 +1491,30 @@ let x86_PSHUFD = new_definition
         word_subword src ((val od)*32,32)) od in
     (dest := res) s`;;
 
+(* SSE PSLLDQ: byte-granular left shift of the whole 128-bit register by
+   imm8 bytes, zero-filled.  imm8 >= 16 (shift >= 128 bits) yields 0,
+   which word_shl provides automatically. *)
+let x86_PSLLDQ = new_definition
+  `x86_PSLLDQ dest imm8 s =
+    let d:(128)word = read dest s in
+    let count = 8 * val (read imm8 s) in
+    let res:(128)word = word_shl d count in
+    (dest := res) s`;;
+
 let x86_PSRAD = new_definition
   `x86_PSRAD dest imm8 s =
     let d = read dest s in
     let count = val (read imm8 s) in
     let res:(128)word = usimd4 (\x. word_ishr x count) d in
+    (dest := res) s`;;
+
+(* SSE PSRLDQ: byte-granular right shift of the whole 128-bit register by
+   imm8 bytes, zero-filled.  Mirrors the 128-bit branch of x86_VPSRLDQ. *)
+let x86_PSRLDQ = new_definition
+  `x86_PSRLDQ dest imm8 s =
+    let d:(128)word = read dest s in
+    let count = 8 * val (read imm8 s) in
+    let res:(128)word = word_ushr d count in
     (dest := res) s`;;
 
 let x86_PSRLW = new_definition
@@ -1571,6 +1673,11 @@ let x86_SET = new_definition
           (dest := (if condition_semantics cc s then
                     word 1:byte else word 0)) s`;;
 
+(*** CF is undefined for SHL and SHR if the masked count is at least the
+ *** operand size, which is only possible for 8-bit and 16-bit operands.
+ *** The ALT forms below drop the test in the 32-bit and 64-bit cases.
+ ***)
+
 let x86_SHL = new_definition
  `x86_SHL dest c s =
       let x = read dest s in
@@ -1579,8 +1686,9 @@ let x86_SHL = new_definition
        ZF := (if c = 0 then read ZF s else val z = 0) ,,
        SF := (if c = 0 then read SF s else ival z < &0) ,,
        PF := (if c = 0 then read PF s else word_evenparity(word_zx z:byte)) ,,
-       CF := (if c = 0 then read CF s
-              else bit (dimindex(:N)-1) (word_shl x (c - 1))) ,,
+       (if dimindex(:N) <= c then UNDEFINED_VALUES[CF]
+        else CF := (if c = 0 then read CF s
+                    else bit (dimindex(:N)-1) (word_shl x (c - 1)))) ,,
        (if c = 0 then
           OF := read OF s
         else if c = 1 then
@@ -1590,8 +1698,18 @@ let x86_SHL = new_definition
           AF := read AF s
         else UNDEFINED_VALUES[AF])) s`;;
 
+(*** With masked counts > dimindex(:N) (only possible for 16-bit operands
+ *** since the count is masked to 5 bits) the result and all flags are
+ *** undefined, and implementations really do differ. The ALT forms below
+ *** drop the test in the 32-bit and 64-bit cases, where the count is
+ *** always "n MOD 32" or "n MOD 64", so symbolic simulation is unchanged.
+ ***)
+
 let x86_SHLD = new_definition
  `x86_SHLD dest src c s =
+    if dimindex(:N) < c then
+      (UNDEFINED_VALUES[dest] ,, UNDEFINED_VALUES[CF;OF;SF;ZF;PF;AF]) s
+    else
       let h:N word = read dest s
       and l:N word = read src s in
       let concat:(N tybit0)word = word_join h l in
@@ -1618,7 +1736,9 @@ let x86_SHR = new_definition
        ZF := (if c = 0 then read ZF s else val z = 0) ,,
        SF := (if c = 0 then read SF s else ival z < &0) ,,
        PF := (if c = 0 then read PF s else word_evenparity(word_zx z:byte)) ,,
-       CF := (if c = 0 then read CF s else bit 0 (word_ushr x (c - 1))) ,,
+       (if dimindex(:N) <= c then UNDEFINED_VALUES[CF]
+        else CF := (if c = 0 then read CF s
+                    else bit 0 (word_ushr x (c - 1)))) ,,
        (if c = 0 then
           OF := read OF s
         else if c = 1 then
@@ -1630,6 +1750,9 @@ let x86_SHR = new_definition
 
 let x86_SHRD = new_definition
  `x86_SHRD dest src c s =
+    if dimindex(:N) < c then
+      (UNDEFINED_VALUES[dest] ,, UNDEFINED_VALUES[CF;OF;SF;ZF;PF;AF]) s
+    else
       let h:N word = read src s
       and l:N word = read dest s in
       let concat:(N tybit0)word = word_join h l in
@@ -2188,6 +2311,25 @@ let x86_VPSHUFB = new_definition
         let res = f128 (word_zx x) (word_zx ix) in
         (dest := (word_zx res):N word) s`;;
 
+(* VEX-encoded PSHUFD: per-128-bit-lane doubleword shuffle controlled by the
+   same imm8 in each lane (the 4 2-bit fields of imm8 select, for each of the
+   4 result dwords, which source dword to copy).  For the 256-bit form the
+   identical control byte is applied independently to both 128-bit lanes (via
+   usimd2), matching the VPSHUFB pattern above.  VEX writes zero-extend the
+   containing ZMM (captured by the zerotop lens behind the dest component). *)
+let x86_VPSHUFD = new_definition
+  `x86_VPSHUFD dest src imm8 (s:x86state) =
+      let (x:N word) = read src s in
+      let od = read imm8 s in
+      let f128 = (\(w:int128).
+        usimd4 (\(sel:(2)word). word_subword w ((val sel)*32,32)) od) in
+      if dimindex(:N) = 256 then
+        let res:(256)word = usimd2 f128 (word_zx x) in
+        (dest := (word_zx res):N word) s
+      else
+        let res:(128)word = f128 (word_zx x) in
+        (dest := (word_zx res):N word) s`;;
+
 let x86_VPSUBB = new_definition
   `x86_VPSUBB dest src1 src2 (s:x86state) =
       let x:N word = read src1 s
@@ -2253,6 +2395,19 @@ let x86_VPCMPGTW = new_definition
       and (y:N word) = read src2 s in
       let f = (\(a:16 word) (b:16 word).
           if word_igt a b then (word 0xffff) else (word 0)) in
+      if dimindex(:N) = 256 then
+        let res:(256)word = simd16 f (word_zx x) (word_zx y) in
+        (dest := (word_zx res):N word) s
+      else
+        let res:(128)word = simd8 f (word_zx x) (word_zx y) in
+        (dest := (word_zx res):N word) s`;;
+
+let x86_VPCMPEQW = new_definition
+  `x86_VPCMPEQW dest src1 src2 (s:x86state) =
+      let (x:N word) = read src1 s
+      and (y:N word) = read src2 s in
+      let f = (\(a:16 word) (b:16 word).
+          if a = b then (word 0xffff) else (word 0)) in
       if dimindex(:N) = 256 then
         let res:(256)word = simd16 f (word_zx x) (word_zx y) in
         (dest := (word_zx res):N word) s
@@ -2372,7 +2527,14 @@ let x86_VPUNPCKHQDQ = new_definition
   `x86_VPUNPCKHQDQ dest src1 src2 (s:x86state) =
       let (x:N word) = read src1 s
       and (y:N word) = read src2 s in
-      if dimindex(:N) = 256 then
+      if dimindex(:N) = 512 then
+        let g = (\i. (word_join:int64->int64->int128)
+                       (word_subword (word_zx y:512 word) (128*i+64,64))
+                       (word_subword (word_zx x:512 word) (128*i+64,64))) in
+        let res:512 word =
+          word_join (word_join (g 3) (g 2):int256) (word_join (g 1) (g 0):int256) in
+        (dest := (word_zx res):N word) s
+      else if dimindex(:N) = 256 then
         let x_low_high = (word_subword:int256->num#num->int64) (word_zx x) (64,64)
         and x_high_high = (word_subword:int256->num#num->int64) (word_zx x) (192,64)
         and y_low_high = (word_subword:int256->num#num->int64) (word_zx y) (64,64)
@@ -2391,7 +2553,14 @@ let x86_VPUNPCKLQDQ = new_definition
   `x86_VPUNPCKLQDQ dest src1 src2 (s:x86state) =
       let (x:N word) = read src1 s
       and (y:N word) = read src2 s in
-      if dimindex(:N) = 256 then
+      if dimindex(:N) = 512 then
+        let g = (\i. (word_join:int64->int64->int128)
+                       (word_subword (word_zx y:512 word) (128*i,64))
+                       (word_subword (word_zx x:512 word) (128*i,64))) in
+        let res:512 word =
+          word_join (word_join (g 3) (g 2):int256) (word_join (g 1) (g 0):int256) in
+        (dest := (word_zx res):N word) s
+      else if dimindex(:N) = 256 then
         let x_low = (word_subword:int256->num#num->int64) (word_zx x) (0,64)
         and x_high = (word_subword:int256->num#num->int64) (word_zx x) (128,64)
         and y_low = (word_subword:int256->num#num->int64) (word_zx y) (0,64)
@@ -2456,6 +2625,206 @@ let x86_VPXOR = new_definition
         let z = word_xor x y in
         (dest := (z:N word)) s`;;
 
+(*** EVEX masking of a result with elements of esize bits (8, 16, 32 or
+ *** 64): element i comes from the result if bit i of the opmask is set
+ *** (aaa = 000 selects no opmask, i.e. all ones), and otherwise is kept
+ *** from the old destination (merging) or zeroed (zeroing).
+ ***)
+
+let evex_mask = new_definition
+ `evex_mask (k:3 word) (s:x86state) : 64 word =
+  if k = word 0 then word_not (word 0)
+  else read (maskregisters :> element k) s`;;
+
+let evex_expand_mask = new_definition
+ `(evex_expand_mask:num->64 word->N word) esize m =
+  word_of_bits {i | i < dimindex(:N) /\ bit (i DIV esize) m}`;;
+
+let apply_evex_masking = new_definition
+ `apply_evex_masking esize masking (result:N word) (old:N word)
+                     (s:x86state) : N word =
+  match masking with
+    Unmasked -> result
+  | Merge_mask k ->
+      let m = evex_expand_mask esize (evex_mask k s) : N word in
+      word_or (word_and m result) (word_and (word_not m) old)
+  | Zero_mask k ->
+      let m = evex_expand_mask esize (evex_mask k s) : N word in
+      word_and m result`;;
+
+let x86_VPTERNLOGD = new_definition
+ `x86_VPTERNLOGD dest src2 src3 ibyte masking (s:x86state) =
+        let a:N word = read dest s
+        and b:N word = read src2 s
+        and c:N word = read src3 s
+        and imm:byte = read ibyte s in
+        let t0 = if bit 0 imm then word_and (word_not a) (word_and (word_not b) (word_not c)) else word 0
+        and t1 = if bit 1 imm then word_and (word_not a) (word_and (word_not b) c) else word 0
+        and t2 = if bit 2 imm then word_and (word_not a) (word_and b (word_not c)) else word 0
+        and t3 = if bit 3 imm then word_and (word_not a) (word_and b c) else word 0
+        and t4 = if bit 4 imm then word_and a (word_and (word_not b) (word_not c)) else word 0
+        and t5 = if bit 5 imm then word_and a (word_and (word_not b) c) else word 0
+        and t6 = if bit 6 imm then word_and a (word_and b (word_not c)) else word 0
+        and t7 = if bit 7 imm then word_and a (word_and b c) else word 0 in
+        let z = word_or t0 (word_or t1 (word_or t2 (word_or t3
+                (word_or t4 (word_or t5 (word_or t6 t7)))))) in
+        (dest := apply_evex_masking 32 masking z a s) s`;;
+
+let x86_VPTERNLOGQ = new_definition
+ `x86_VPTERNLOGQ dest src2 src3 ibyte masking (s:x86state) =
+        let a:N word = read dest s
+        and b:N word = read src2 s
+        and c:N word = read src3 s
+        and imm:byte = read ibyte s in
+        let t0 = if bit 0 imm then word_and (word_not a) (word_and (word_not b) (word_not c)) else word 0
+        and t1 = if bit 1 imm then word_and (word_not a) (word_and (word_not b) c) else word 0
+        and t2 = if bit 2 imm then word_and (word_not a) (word_and b (word_not c)) else word 0
+        and t3 = if bit 3 imm then word_and (word_not a) (word_and b c) else word 0
+        and t4 = if bit 4 imm then word_and a (word_and (word_not b) (word_not c)) else word 0
+        and t5 = if bit 5 imm then word_and a (word_and (word_not b) c) else word 0
+        and t6 = if bit 6 imm then word_and a (word_and b (word_not c)) else word 0
+        and t7 = if bit 7 imm then word_and a (word_and b c) else word 0 in
+        let z = word_or t0 (word_or t1 (word_or t2 (word_or t3
+                (word_or t4 (word_or t5 (word_or t6 t7)))))) in
+        (dest := apply_evex_masking 64 masking z a s) s`;;
+
+let x86_VPXORQ = new_definition
+ `x86_VPXORQ dest src1 src2 masking (s:x86state) =
+        let a:N word = read dest s
+        and x:N word = read src1 s
+        and y:N word = read src2 s in
+        let z = word_xor x y in
+        (dest := apply_evex_masking 64 masking z a s) s`;;
+
+let x86_VPROLQ = new_definition
+ `x86_VPROLQ dest src imm8 masking (s:x86state) =
+        let a:N word = read dest s
+        and x:N word = read src s
+        and c = val (read imm8 s) in
+        let z:N word =
+          if dimindex(:N) = 512
+          then word_zx(usimd8 (\(y:64 word). word_rol y c) (word_zx x:512 word))
+          else if dimindex(:N) = 256
+          then word_zx(usimd4 (\(y:64 word). word_rol y c) (word_zx x:256 word))
+          else word_zx(usimd2 (\(y:64 word). word_rol y c) (word_zx x:128 word)) in
+        (dest := apply_evex_masking 64 masking z a s) s`;;
+
+let x86_VPROLVQ = new_definition
+ `x86_VPROLVQ dest src cnt masking (s:x86state) =
+        let a:N word = read dest s
+        and x:N word = read src s
+        and k:N word = read cnt s in
+        let f = (\(y:64 word) (c:64 word). word_rol y (val c MOD 64)) in
+        let z:N word =
+          if dimindex(:N) = 512
+          then word_zx(simd8 f (word_zx x:512 word) (word_zx k:512 word))
+          else if dimindex(:N) = 256
+          then word_zx(simd4 f (word_zx x:256 word) (word_zx k:256 word))
+          else word_zx(simd2 f (word_zx x:128 word) (word_zx k:128 word)) in
+        (dest := apply_evex_masking 64 masking z a s) s`;;
+
+let x86_VPERMQV = new_definition
+ `x86_VPERMQV dest idx src masking (s:x86state) =
+        let a:N word = read dest s
+        and x:N word = read src s
+        and ix:N word = read idx s in
+        let z:N word =
+          if dimindex(:N) = 512
+          then word_zx(usimd8 (\(i:64 word).
+                 word_subword (word_zx x:512 word)
+                   (64 * val(word_subword i (0,3):3 word),64):64 word)
+                 (word_zx ix:512 word))
+          else if dimindex(:N) = 256
+          then word_zx(usimd4 (\(i:64 word).
+                 word_subword (word_zx x:256 word)
+                   (64 * val(word_subword i (0,2):2 word),64):64 word)
+                 (word_zx ix:256 word))
+          else word_zx(usimd2 (\(i:64 word).
+                 word_subword (word_zx x:128 word)
+                   (64 * val(word_subword i (0,1):1 word),64):64 word)
+                 (word_zx ix:128 word)) in
+        (dest := apply_evex_masking 64 masking z a s) s`;;
+
+let x86_VPBLENDMQ = new_definition
+ `x86_VPBLENDMQ dest src1 src2 masking (s:x86state) =
+        let a:N word = read src1 s
+        and b:N word = read src2 s in
+        (dest := apply_evex_masking 64 masking b a s) s`;;
+
+let x86_VMOVDQ64 = new_definition
+ `x86_VMOVDQ64 dest src masking (s:x86state) =
+        let a:N word = read dest s
+        and x:N word = read src s in
+        (dest := apply_evex_masking 64 masking x a s) s`;;
+
+let x86_VSHUFI64X2 = new_definition
+ `x86_VSHUFI64X2 dest src1 src2 imm8 (s:x86state) =
+        let a:N word = read src1 s
+        and b:N word = read src2 s
+        and c:byte = read imm8 s in
+        if dimindex(:N) = 512 then
+          let x:512 word = word_zx a and y:512 word = word_zx b in
+          let d0 = word_subword x (128 * val(word_subword c (0,2):2 word),128):int128
+          and d1 = word_subword x (128 * val(word_subword c (2,2):2 word),128):int128
+          and d2 = word_subword y (128 * val(word_subword c (4,2):2 word),128):int128
+          and d3 = word_subword y (128 * val(word_subword c (6,2):2 word),128):int128 in
+          let res:512 word =
+            word_join (word_join d3 d2:256 word) (word_join d1 d0:256 word) in
+          (dest := (word_zx res):N word) s
+        else
+          let x:256 word = word_zx a and y:256 word = word_zx b in
+          let d0 = word_subword x (128 * bitval(bit 0 c),128):int128
+          and d1 = word_subword y (128 * bitval(bit 1 c),128):int128 in
+          let res:256 word = word_join d1 d0 in
+          (dest := (word_zx res):N word) s`;;
+
+let x86_VINSERTI32X4 = new_definition
+ `x86_VINSERTI32X4 dest src1 src2 imm8 (s:x86state) =
+        let a:N word = read src1 s
+        and b:128 word = read src2 s
+        and c:byte = read imm8 s in
+        if dimindex(:N) = 512 then
+          let x:512 word = word_zx a and sel = val(word_subword c (0,2):2 word) in
+          let lane = (\i. if i = sel then b
+                          else word_subword x (128*i,128):int128) in
+          let res:512 word =
+            word_join (word_join (lane 3) (lane 2):256 word)
+                      (word_join (lane 1) (lane 0):256 word) in
+          (dest := (word_zx res):N word) s
+        else
+          let x:256 word = word_zx a in
+          let lo = if bit 0 c then word_subword x (0,128):int128 else b
+          and hi = if bit 0 c then b else word_subword x (128,128):int128 in
+          let res:256 word = word_join hi lo in
+          (dest := (word_zx res):N word) s`;;
+
+let x86_VEXTRACTI32X4 = new_definition
+ `x86_VEXTRACTI32X4 dest src imm8 (s:x86state) =
+        let a:N word = read src s
+        and c:byte = read imm8 s in
+        let sel = if dimindex(:N) = 512 then val(word_subword c (0,2):2 word)
+                  else bitval(bit 0 c) in
+        (dest := (word_subword (word_zx a:512 word) (128*sel,128):128 word)) s`;;
+
+let x86_KXNORW = new_definition
+ `x86_KXNORW (dst:3 word) (src1:3 word) (src2:3 word) (s:x86state) =
+        let a:16 word = word_zx (read (maskregisters :> element src1) s)
+        and b:16 word = word_zx (read (maskregisters :> element src2) s) in
+        let z:16 word = word_not (word_xor a b) in
+        (maskregisters :> element dst := (word_zx z:64 word)) s`;;
+
+let x86_KSHIFTRW = new_definition
+ `x86_KSHIFTRW (dst:3 word) (src:3 word) (imm8:byte) (s:x86state) =
+        let a:16 word = word_zx (read (maskregisters :> element src) s) in
+        let z:16 word = word_ushr a (val imm8) in
+        (maskregisters :> element dst := (word_zx z:64 word)) s`;;
+
+let x86_KSHIFTLW = new_definition
+ `x86_KSHIFTLW (dst:3 word) (src:3 word) (imm8:byte) (s:x86state) =
+        let a:16 word = word_zx (read (maskregisters :> element src) s) in
+        let z:16 word = word_shl a (val imm8) in
+        (maskregisters :> element dst := (word_zx z:64 word)) s`;;
+
 (* Only deal with register-register exchange *)
 let x86_XCHG = new_definition
  `x86_XCHG dest src s =
@@ -2497,6 +2866,11 @@ let GPR32 = define
 let GPR32_Z = define
  `GPR32_Z (Gpr reg Lower_32) = registers :> element reg :> zerotop_32`;;
 
+(*** The whole 64-bit register containing a 32-bit one ***)
+
+let GPR32_FULL = define
+ `GPR32_FULL (Gpr reg Lower_32) = registers :> element reg`;;
+
 let GPR64 = define
  `GPR64 (Gpr reg Full_64) = registers :> element reg`;;
 
@@ -2515,6 +2889,10 @@ let GPR = define
             bottom_32 :> bottom_16 :> bottom_8 :> asnumber`;;
 
 (*** The zero-top-on-write behavior when VEX-encoded, which we assume ***)
+
+let SIMD512 = define
+ `SIMD512 (Simdreg reg Full_512) =
+      simdregisters :> element reg`;;
 
 let SIMD256 = define
  `SIMD256 (Simdreg reg Lower_256) =
@@ -2546,6 +2924,13 @@ let bsid_semantics = define
 (* Note: this is in 64-bit mode only. Of course things are different in      *)
 (* other modes; particularly the "zerotop" stuff does not apply then.        *)
 (* ------------------------------------------------------------------------- *)
+
+let OPERAND512 = define
+ `OPERAND512 (Simdregister r) s =
+        (if simdregister_size r = 512 then SIMD512 r else ARB) /\
+  OPERAND512 (Memop w ea) s =
+       (if w = Word512 then memory :> bytes512 (bsid_semantics ea s)
+        else ARB)`;;
 
 let OPERAND256 = define
  `OPERAND256 (Simdregister r) s =
@@ -2589,6 +2974,10 @@ let OPERAND32 = define
        (if w = Doubleword then memory :> bytes32 (bsid_semantics ea s)
         else ARB)`;;
 
+let OPERAND32_FULL = define
+ `OPERAND32_FULL (Register r) (s:x86state) =
+        (if register_size r = 32 then GPR32_FULL r else ARB)`;;
+
 let OPERAND16 = define
  `OPERAND16 (Register r) s =
         (if register_size r = 16 then GPR16 r else ARB) /\
@@ -2613,6 +3002,28 @@ let aligned_OPERAND128 = define
 let aligned_OPERAND256 = define
  `(aligned_OPERAND256 (Simdregister r) s <=> T) /\
   (aligned_OPERAND256 (Memop w ea) s <=> aligned 32 (bsid_semantics ea s))`;;
+
+let aligned_OPERAND512 = define
+ `(aligned_OPERAND512 (Simdregister r) s <=> T) /\
+  (aligned_OPERAND512 (Memop w ea) s <=> aligned 64 (bsid_semantics ea s))`;;
+
+(*** A source operand of an EVEX instruction: the full operand, or with
+ *** embedded broadcast (EVEX.b = 1 and a memory operand) one 32-bit or
+ *** 64-bit element repeated across the vector. The decoder gives the
+ *** memory operand the size of the element (Doubleword or Quadword).
+ ***)
+
+let evex_src = define
+ `(evex_src No_brc (full:(x86state,N word)component) (src:operand) s =
+     full) /\
+  (evex_src Broadcast (full:(x86state,N word)component)
+            (Memop Doubleword ea) s =
+     rvalue(word_duplicate
+             (read (OPERAND32 (Memop Doubleword ea) s) s):N word)) /\
+  (evex_src Broadcast (full:(x86state,N word)component)
+            (Memop Quadword ea) s =
+     rvalue(word_duplicate
+             (read (OPERAND64 (Memop Quadword ea) s) s):N word))`;;
 
 (* ------------------------------------------------------------------------- *)
 (* Stating assumptions about instruction decoding                            *)
@@ -2752,6 +3163,34 @@ let add_load_event = define
                         (read events s0)) s0
       | _ -> (=) s0`;;
 
+(* An EVEX instruction with a write mask and a memory operand records the
+   mask. On hardware such an instruction accesses only the elements that
+   the mask enables: a masked store leaves the other elements of memory
+   unchanged, and in the exception classes with fault suppression (E1,
+   E4) a masked-off element does not fault. The load and store events
+   above record the whole operand whatever the mask. For memory safety
+   that over-approximation is sound; for constant time it is not, since
+   the hardware's accesses and faults then depend on the mask. Recording
+   the mask means that a constant-time proof must show that it is
+   public. Nothing is recorded without a write mask or for a register
+   operand: a masked register-only instruction, such as a select with
+   VPBLENDMQ, may use a secret mask. *)
+let add_mask_event = define
+  `(add_mask_event:
+      evex_masking->operand->x86state->x86state->x86state->bool) =
+    \masking (op:operand) (s:x86state) (s0:x86state).
+      match op with
+      Memop w (bs:bsid) ->
+        (match masking with
+           Unmasked -> (=) s0
+         | Merge_mask k ->
+             (events := CONS (EventX86Opmask (evex_mask k s))
+                             (read events s0)) s0
+         | Zero_mask k ->
+             (events := CONS (EventX86Opmask (evex_mask k s))
+                             (read events s0)) s0)
+      | _ -> (=) s0`;;
+
 (* ------------------------------------------------------------------------- *)
 (* Execution of a single instruction.                                        *)
 (* ------------------------------------------------------------------------- *)
@@ -2792,28 +3231,38 @@ let x86_execute = define
            64 -> x86_ADOX (OPERAND64 dest s) (OPERAND64 src s)
          | 32 -> x86_ADOX (OPERAND32 dest s) (OPERAND32 src s)) s)) s
     | AESDEC dest src ->
+        if aligned_OPERAND128 src s then
         (add_load_event src s ,, add_load_event dest s ,,
          add_store_event dest s ,,
         (\s. (x86_AESDEC (OPERAND128_SSE dest s) (OPERAND128_SSE src s)) s)) s
+        else (\s'. F)
     | AESDECLAST dest src ->
+        if aligned_OPERAND128 src s then
         (add_load_event src s ,, add_load_event dest s ,,
          add_store_event dest s ,,
         (\s. (x86_AESDECLAST (OPERAND128_SSE dest s) (OPERAND128_SSE src s)) s))
         s
+        else (\s'. F)
     | AESENC dest src ->
+        if aligned_OPERAND128 src s then
         (add_load_event src s ,, add_load_event dest s ,,
          add_store_event dest s ,,
         (\s. (x86_AESENC (OPERAND128_SSE dest s) (OPERAND128_SSE src s)) s)) s
+        else (\s'. F)
     | AESENCLAST dest src ->
+        if aligned_OPERAND128 src s then
         (add_load_event src s ,, add_load_event dest s ,,
          add_store_event dest s ,,
         (\s. (x86_AESENCLAST (OPERAND128_SSE dest s) (OPERAND128_SSE src s)) s))
         s
+        else (\s'. F)
     | AESKEYGENASSIST dest src imm8 ->
+        if aligned_OPERAND128 src s then
         (add_load_event src s ,,
          add_store_event dest s ,,
         (\s. (x86_AESKEYGENASSIST (OPERAND128_SSE dest s) (OPERAND128_SSE src s)
                                   (OPERAND8 imm8 s)) s)) s
+        else (\s'. F)
     | AND dest src ->
         (add_load_event src s ,, add_load_event dest s ,,
          add_store_event dest s ,,
@@ -2826,16 +3275,22 @@ let x86_execute = define
         (add_load_event src s ,,
          add_store_event dest s ,,
         (\s. (match operand_size dest with
-           64 -> x86_BSF (OPERAND64 dest s) (OPERAND64 src s)
-         | 32 -> x86_BSF (OPERAND32 dest s) (OPERAND32 src s)
-         | 16 -> x86_BSF (OPERAND16 dest s) (OPERAND16 src s)) s)) s
+           64 -> x86_BSF (OPERAND64 dest s) (OPERAND64 dest s)
+                        (OPERAND64 src s)
+         | 32 -> x86_BSF (OPERAND32 dest s) (OPERAND32_FULL dest s)
+                        (OPERAND32 src s)
+         | 16 -> x86_BSF (OPERAND16 dest s) (OPERAND16 dest s)
+                        (OPERAND16 src s)) s)) s
     | BSR dest src ->
         (add_load_event src s ,,
          add_store_event dest s ,,
         (\s. (match operand_size dest with
-           64 -> x86_BSR (OPERAND64 dest s) (OPERAND64 src s)
-         | 32 -> x86_BSR (OPERAND32 dest s) (OPERAND32 src s)
-         | 16 -> x86_BSR (OPERAND16 dest s) (OPERAND16 src s)) s)) s
+           64 -> x86_BSR (OPERAND64 dest s) (OPERAND64 dest s)
+                        (OPERAND64 src s)
+         | 32 -> x86_BSR (OPERAND32 dest s) (OPERAND32_FULL dest s)
+                        (OPERAND32 src s)
+         | 16 -> x86_BSR (OPERAND16 dest s) (OPERAND16 dest s)
+                        (OPERAND16 src s)) s)) s
     | BSWAP dest ->
         (add_load_event dest s ,,
          add_store_event dest s ,,
@@ -3087,7 +3542,8 @@ let x86_execute = define
         x86_NOP s
     | NOP_N dest ->
         (match operand_size dest with
-           32 -> x86_NOP_N (OPERAND32 dest s)
+           64 -> x86_NOP_N (OPERAND64 dest s)
+         | 32 -> x86_NOP_N (OPERAND32 dest s)
          | 16 -> x86_NOP_N (OPERAND16 dest s)) s
     | NOT dest ->
         (add_load_event dest s ,,
@@ -3106,30 +3562,49 @@ let x86_execute = define
          | 16 -> x86_OR (OPERAND16 dest s) (OPERAND16 src s)
          | 8 -> x86_OR (OPERAND8 dest s) (OPERAND8 src s)) s)) s
     | PADDD dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PADDD (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PADDQ dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PADDQ (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PAND dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PAND (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PBLENDW dest src imm8 ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PBLENDW (OPERAND128_SSE dest s) (OPERAND128_SSE src s)
                         (OPERAND8 imm8 s) s)) s
+       else (\s'. F)
+    | PCLMULQDQ dest src imm8 ->
+       if aligned_OPERAND128 src s then
+       (add_load_event dest s ,, add_load_event src s ,,
+        add_store_event dest s ,,
+       (\s. x86_PCLMULQDQ (OPERAND128_SSE dest s) (OPERAND128_SSE src s)
+                          (OPERAND8 imm8 s) s)) s
+       else (\s'. F)
     | PCMPGTD dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PCMPGTD (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PCMPGTW dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PCMPGTW (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PEXT dest src1 src2 ->
        (add_load_event src1 s ,, add_load_event src2 s ,,
         add_store_event dest s ,,
@@ -3164,17 +3639,27 @@ let x86_execute = define
          | 32 -> x86_POPCNT (OPERAND32 dest s) (OPERAND32 src s)
          | 16 -> x86_POPCNT (OPERAND16 dest s) (OPERAND16 src s)) s)) s
     | PSHUFB dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event src s ,, add_load_event dest s ,,
         add_store_event dest s ,,
        (\s. x86_PSHUFB (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | PSHUFD dest src imm8 ->
+       if aligned_OPERAND128 src s then
        (add_load_event src s ,, add_load_event dest s ,,
         add_store_event dest s ,,
        (\s. x86_PSHUFD (OPERAND128_SSE dest s) (OPERAND128_SSE src s)
                        (OPERAND8 imm8 s) s)) s
+       else (\s'. F)
+    | PSLLDQ dest imm8 ->
+       (add_load_event dest s ,, add_store_event dest s ,,
+       (\s. x86_PSLLDQ (OPERAND128_SSE dest s) (OPERAND8 imm8 s) s)) s
     | PSRAD dest imm8 ->
        (add_load_event dest s ,, add_store_event dest s ,,
        (\s. x86_PSRAD (OPERAND128_SSE dest s) (OPERAND8 imm8 s) s)) s
+    | PSRLDQ dest imm8 ->
+       (add_load_event dest s ,, add_store_event dest s ,,
+       (\s. x86_PSRLDQ (OPERAND128_SSE dest s) (OPERAND8 imm8 s) s)) s
     | PSRLW dest imm8 ->
        (add_load_event dest s ,, add_store_event dest s ,,
        (\s. x86_PSRLW (OPERAND128_SSE dest s) (OPERAND8 imm8 s) s)) s
@@ -3182,11 +3667,15 @@ let x86_execute = define
        (add_load_event src s ,,
        (\s. (match operand_size src with
            64 -> x86_PUSH (OPERAND64 src s)
-         | 16 -> x86_PUSH (OPERAND16 src s)) s)) s
+         | 32 -> x86_PUSH (OPERAND64 src s)
+         | 16 -> x86_PUSH (OPERAND16 src s)
+         | 8 -> x86_PUSH (OPERAND64 src s)) s)) s
     | PXOR dest src ->
+       if aligned_OPERAND128 src s then
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
        (\s. x86_PXOR (OPERAND128_SSE dest s) (OPERAND128_SSE src s) s)) s
+       else (\s'. F)
     | RCL dest src ->
        (add_load_event dest s ,, add_load_event src s ,,
         add_store_event dest s ,,
@@ -3211,6 +3700,8 @@ let x86_execute = define
                         (val(read (OPERAND8 src s) s) MOD 32)
          | 8 -> x86_RCR (OPERAND8 dest s)
                         (val(read (OPERAND8 src s) s) MOD 32)) s)) s
+    | LEAVE ->
+        x86_LEAVE s
     | RET ->
         x86_RET s
     | ROL dest src ->
@@ -3435,7 +3926,10 @@ let x86_execute = define
     | VPBROADCASTQ dest src ->
         (add_load_event src s ,, add_store_event dest s ,,
         (\s. (match operand_size dest with
-          256 -> (match operand_size src with
+          512 -> (match operand_size src with
+                    128 -> x86_VPBROADCASTQ (OPERAND512 dest s) (OPERAND128 src s)
+                  |  64 -> x86_VPBROADCASTQ (OPERAND512 dest s) (OPERAND64 src s))
+         | 256 -> (match operand_size src with
                     128 -> x86_VPBROADCASTQ (OPERAND256 dest s) (OPERAND128 src s)
                   |  64 -> x86_VPBROADCASTQ (OPERAND256 dest s) (OPERAND64 src s))
          | 128 -> (match operand_size src with
@@ -3633,6 +4127,13 @@ let x86_execute = define
                              (OPERAND256 src2 s)
         | 128 -> x86_VPSHUFB (OPERAND128 dest s) (OPERAND128 src1 s)
                              (OPERAND128 src2 s)) s)) s
+    | VPSHUFD dest src imm8 ->
+        (add_load_event src s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          256 -> x86_VPSHUFD (OPERAND256 dest s) (OPERAND256 src s)
+                             (OPERAND8 imm8 s)
+        | 128 -> x86_VPSHUFD (OPERAND128 dest s) (OPERAND128 src s)
+                             (OPERAND8 imm8 s)) s)) s
     | VPSLLVD dest src1 src2 ->
         (add_load_event src1 s ,, add_load_event src2 s ,,
          add_store_event dest s ,,
@@ -3677,6 +4178,14 @@ let x86_execute = define
           256 -> x86_VPCMPGTW (OPERAND256 dest s) (OPERAND256 src1 s)
                                (OPERAND256 src2 s)
         | 128 -> x86_VPCMPGTW (OPERAND128 dest s) (OPERAND128 src1 s)
+                               (OPERAND128 src2 s)) s)) s
+    | VPCMPEQW dest src1 src2 ->
+        (add_load_event src1 s ,, add_load_event src2 s ,,
+         add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          256 -> x86_VPCMPEQW (OPERAND256 dest s) (OPERAND256 src1 s)
+                               (OPERAND256 src2 s)
+        | 128 -> x86_VPCMPEQW (OPERAND128 dest s) (OPERAND128 src1 s)
                                (OPERAND128 src2 s)) s)) s
     | VPSUBB dest src1 src2 ->
         (add_load_event src1 s ,, add_load_event src2 s ,,
@@ -3767,6 +4276,111 @@ let x86_execute = define
                             (OPERAND8 imm8 s)
         | 128 -> x86_VPSRLW (OPERAND128 dest s) (OPERAND128 src s)
                             (OPERAND8 imm8 s)) s)) s
+    | VPTERNLOGD dest src2 src3 imm8 (Evex_deco masking brc) ->
+        (add_mask_event masking src3 s ,, add_load_event dest s ,, add_load_event src2 s ,,
+         add_load_event src3 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPTERNLOGD (OPERAND512 dest s) (OPERAND512 src2 s)
+                   (evex_src brc (OPERAND512 src3 s) src3 s) (OPERAND8 imm8 s) masking
+        | 256 -> x86_VPTERNLOGD (OPERAND256 dest s) (OPERAND256 src2 s)
+                   (evex_src brc (OPERAND256 src3 s) src3 s) (OPERAND8 imm8 s) masking
+        | 128 -> x86_VPTERNLOGD (OPERAND128 dest s) (OPERAND128 src2 s)
+                   (evex_src brc (OPERAND128 src3 s) src3 s) (OPERAND8 imm8 s) masking) s)) s
+    | VPTERNLOGQ dest src2 src3 imm8 (Evex_deco masking brc) ->
+        (add_mask_event masking src3 s ,, add_load_event dest s ,, add_load_event src2 s ,,
+         add_load_event src3 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPTERNLOGQ (OPERAND512 dest s) (OPERAND512 src2 s)
+                   (evex_src brc (OPERAND512 src3 s) src3 s) (OPERAND8 imm8 s)
+                   masking
+        | 256 -> x86_VPTERNLOGQ (OPERAND256 dest s) (OPERAND256 src2 s)
+                   (evex_src brc (OPERAND256 src3 s) src3 s) (OPERAND8 imm8 s)
+                   masking
+        | 128 -> x86_VPTERNLOGQ (OPERAND128 dest s) (OPERAND128 src2 s)
+                   (evex_src brc (OPERAND128 src3 s) src3 s) (OPERAND8 imm8 s)
+                   masking) s)) s
+    | VPXORQ dest src1 src2 (Evex_deco masking brc) ->
+        (add_mask_event masking src2 s ,, add_load_event dest s ,, add_load_event src1 s ,,
+         add_load_event src2 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPXORQ (OPERAND512 dest s) (OPERAND512 src1 s)
+                   (evex_src brc (OPERAND512 src2 s) src2 s) masking
+        | 256 -> x86_VPXORQ (OPERAND256 dest s) (OPERAND256 src1 s)
+                   (evex_src brc (OPERAND256 src2 s) src2 s) masking
+        | 128 -> x86_VPXORQ (OPERAND128 dest s) (OPERAND128 src1 s)
+                   (evex_src brc (OPERAND128 src2 s) src2 s) masking) s)) s
+    | VPROLQ dest src imm8 (Evex_deco masking brc) ->
+        (add_mask_event masking src s ,,
+         add_load_event dest s ,, add_load_event src s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPROLQ (OPERAND512 dest s) (OPERAND512 src s) (OPERAND8 imm8 s) masking
+        | 256 -> x86_VPROLQ (OPERAND256 dest s) (OPERAND256 src s) (OPERAND8 imm8 s) masking
+        | 128 -> x86_VPROLQ (OPERAND128 dest s) (OPERAND128 src s) (OPERAND8 imm8 s) masking) s)) s
+    | VPROLVQ dest src cnt (Evex_deco masking brc) ->
+        (add_mask_event masking cnt s ,, add_load_event dest s ,, add_load_event src s ,,
+         add_load_event cnt s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPROLVQ (OPERAND512 dest s) (OPERAND512 src s) (OPERAND512 cnt s) masking
+        | 256 -> x86_VPROLVQ (OPERAND256 dest s) (OPERAND256 src s) (OPERAND256 cnt s) masking
+        | 128 -> x86_VPROLVQ (OPERAND128 dest s) (OPERAND128 src s) (OPERAND128 cnt s) masking) s)) s
+    | VPERMQV dest idx src (Evex_deco masking brc) ->
+        (add_mask_event masking src s ,, add_load_event dest s ,, add_load_event idx s ,,
+         add_load_event src s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPERMQV (OPERAND512 dest s) (OPERAND512 idx s) (OPERAND512 src s) masking
+        | 256 -> x86_VPERMQV (OPERAND256 dest s) (OPERAND256 idx s) (OPERAND256 src s) masking
+        | 128 -> x86_VPERMQV (OPERAND128 dest s) (OPERAND128 idx s) (OPERAND128 src s) masking) s)) s
+    | VPBLENDMQ dest src1 src2 (Evex_deco masking brc) ->
+        (add_mask_event masking src2 s ,, add_load_event dest s ,, add_load_event src1 s ,,
+         add_load_event src2 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VPBLENDMQ (OPERAND512 dest s) (OPERAND512 src1 s) (OPERAND512 src2 s) masking
+        | 256 -> x86_VPBLENDMQ (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s) masking
+        | 128 -> x86_VPBLENDMQ (OPERAND128 dest s) (OPERAND128 src1 s) (OPERAND128 src2 s) masking) s)) s
+    | VMOVDQA64 dest src (Evex_deco masking brc) ->
+        (add_mask_event masking src s ,, add_mask_event masking dest s ,,
+         add_load_event src s ,, add_store_event dest s ,,
+        (\s. match operand_size dest with
+          512 -> if aligned_OPERAND512 src s /\ aligned_OPERAND512 dest s
+                 then x86_VMOVDQ64 (OPERAND512 dest s) (OPERAND512 src s)
+                                   masking s
+                 else (\s'. F)
+        | 256 -> if aligned_OPERAND256 src s /\ aligned_OPERAND256 dest s
+                 then x86_VMOVDQ64 (OPERAND256 dest s) (OPERAND256 src s)
+                                   masking s
+                 else (\s'. F)
+        | 128 -> if aligned_OPERAND128 src s /\ aligned_OPERAND128 dest s
+                 then x86_VMOVDQ64 (OPERAND128 dest s) (OPERAND128 src s)
+                                   masking s
+                 else (\s'. F))) s
+    | VMOVDQU64 dest src (Evex_deco masking brc) ->
+        (add_mask_event masking src s ,, add_mask_event masking dest s ,,
+         add_load_event src s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VMOVDQ64 (OPERAND512 dest s) (OPERAND512 src s) masking
+        | 256 -> x86_VMOVDQ64 (OPERAND256 dest s) (OPERAND256 src s) masking
+        | 128 -> x86_VMOVDQ64 (OPERAND128 dest s) (OPERAND128 src s) masking) s)) s
+    | VSHUFI64X2 dest src1 src2 imm8 ->
+        (add_load_event src1 s ,, add_load_event src2 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VSHUFI64X2 (OPERAND512 dest s) (OPERAND512 src1 s) (OPERAND512 src2 s) (OPERAND8 imm8 s)
+        | 256 -> x86_VSHUFI64X2 (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s) (OPERAND8 imm8 s)) s)) s
+    | VINSERTI32X4 dest src1 src2 imm8 ->
+        (add_load_event src1 s ,, add_load_event src2 s ,, add_store_event dest s ,,
+        (\s. (match operand_size dest with
+          512 -> x86_VINSERTI32X4 (OPERAND512 dest s) (OPERAND512 src1 s) (OPERAND128 src2 s) (OPERAND8 imm8 s)
+        | 256 -> x86_VINSERTI32X4 (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND128 src2 s) (OPERAND8 imm8 s)) s)) s
+    | VEXTRACTI32X4 dest src imm8 ->
+        (add_load_event src s ,, add_store_event dest s ,,
+        (\s. (match operand_size src with
+          512 -> x86_VEXTRACTI32X4 (OPERAND128 dest s) (OPERAND512 src s) (OPERAND8 imm8 s)
+        | 256 -> x86_VEXTRACTI32X4 (OPERAND128 dest s) (OPERAND256 src s) (OPERAND8 imm8 s)) s)) s
+    | KXNORW dst src1 src2 ->
+        x86_KXNORW dst src1 src2 s
+    | KSHIFTRW dst src imm8 ->
+        x86_KSHIFTRW dst src imm8 s
+    | KSHIFTLW dst src imm8 ->
+        x86_KSHIFTLW dst src imm8 s
     | VPXOR dest src1 src2 ->
         (add_load_event src1 s ,, add_load_event src2 s ,,
          add_store_event dest s ,,
@@ -3806,13 +4420,15 @@ let x86_execute = define
         (add_load_event src1 s ,, add_load_event src2 s ,,
          add_store_event dest s ,,
         (\s. (match operand_size dest with
-          256 -> x86_VPUNPCKHQDQ (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s)
+          512 -> x86_VPUNPCKHQDQ (OPERAND512 dest s) (OPERAND512 src1 s) (OPERAND512 src2 s)
+        | 256 -> x86_VPUNPCKHQDQ (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s)
         | 128 -> x86_VPUNPCKHQDQ (OPERAND128 dest s) (OPERAND128 src1 s) (OPERAND128 src2 s)) s)) s
     | VPUNPCKLQDQ dest src1 src2 ->
         (add_load_event src1 s ,, add_load_event src2 s ,,
          add_store_event dest s ,,
         (\s. (match operand_size dest with
-          256 -> x86_VPUNPCKLQDQ (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s)
+          512 -> x86_VPUNPCKLQDQ (OPERAND512 dest s) (OPERAND512 src1 s) (OPERAND512 src2 s)
+        | 256 -> x86_VPUNPCKLQDQ (OPERAND256 dest s) (OPERAND256 src1 s) (OPERAND256 src2 s)
         | 128 -> x86_VPUNPCKLQDQ (OPERAND128 dest s) (OPERAND128 src1 s) (OPERAND128 src2 s)) s)) s
     | VZEROUPPER ->
         x86_VZEROUPPER s
@@ -3975,12 +4591,19 @@ let WINDOWS_MAYCHANGE_REGS_AND_FLAGS_PERMITTED_BY_ABI = REWRITE_RULE
 (* ------------------------------------------------------------------------- *)
 
 let OPERAND_SIZE_CASES = prove
- (`(match 256 with 256 -> a | 128 -> b) = a /\
+ (`(match 512 with 512 -> a | 256 -> b) = a /\
+   (match 256 with 512 -> a | 256 -> b) = b /\
+   (match 512 with 512 -> a | 256 -> b | 128 -> c) = a /\
+   (match 256 with 512 -> a | 256 -> b | 128 -> c) = b /\
+   (match 128 with 512 -> a | 256 -> b | 128 -> c) = c /\
+   (match 256 with 256 -> a | 128 -> b) = a /\
    (match 128 with 256 -> a | 128 -> b) = b /\
    (match 128 with 128 -> a | 64 -> b) = a /\
    (match 64 with 128 -> a | 64 -> b) = b /\
    (match 128 with 128 -> a | 32 -> b) = a /\
    (match 32 with 128 -> a | 32 -> b) = b /\
+   (match 128 with 128 -> a | 16 -> b) = a /\
+   (match 16 with 128 -> a | 16 -> b) = b /\
    (match 64 with 64 -> a | 32 -> b | 16 -> c | 8 -> d) = a /\
    (match 32 with 64 -> a | 32 -> b | 16 -> c | 8 -> d) = b /\
    (match 16 with 64 -> a | 32 -> b | 16 -> c | 8 -> d) = c /\
@@ -4089,8 +4712,16 @@ let REGISTER_ALIASES =
   al; ch; cl; dh; dl; bh; bl; spl; bpl; sil; dil;
   xmm0; xmm1; xmm2; xmm3; xmm4; xmm5; xmm6; xmm7;
   xmm8; xmm9; xmm10; xmm11; xmm12; xmm13; xmm14; xmm15;
+  xmm16; xmm17; xmm18; xmm19; xmm20; xmm21; xmm22; xmm23;
+  xmm24; xmm25; xmm26; xmm27; xmm28; xmm29; xmm30; xmm31;
   ymm0; ymm1; ymm2; ymm3; ymm4; ymm5; ymm6; ymm7;
-  ymm8; ymm9; ymm10; ymm11;ymm12; ymm13; ymm14; ymm15];;
+  ymm8; ymm9; ymm10; ymm11;ymm12; ymm13; ymm14; ymm15;
+  ymm16; ymm17; ymm18; ymm19; ymm20; ymm21; ymm22; ymm23;
+  ymm24; ymm25; ymm26; ymm27; ymm28; ymm29; ymm30; ymm31;
+  zmm0; zmm1; zmm2; zmm3; zmm4; zmm5; zmm6; zmm7;
+  zmm8; zmm9; zmm10; zmm11; zmm12; zmm13; zmm14; zmm15;
+  zmm16; zmm17; zmm18; zmm19; zmm20; zmm21; zmm22; zmm23;
+  zmm24; zmm25; zmm26; zmm27; zmm28; zmm29; zmm30; zmm31];;
 
 let OPERAND_SIZE_CONV =
   let topconv = GEN_REWRITE_CONV I [operand_size]
@@ -4198,6 +4829,19 @@ let BSID_CLAUSES = prove
               R8;   R9;  R10;  R11;  R12;  R13;  R14;  R15] THEN
   REWRITE_TAC[BSID_CLAUSES_GEN; base_displacement]);;
 
+(* ------------------------------------------------------------------------- *)
+(* Two views of the vector registers for symbolic simulation. In the default *)
+(* "YMM view" (OPERAND_CLAUSES), a VEX or EVEX operand of up to 256 bits is  *)
+(* the alias YMMn or XMMn, so the simulation keeps facts about those. That   *)
+(* suffices for any code that does not access a register at 512 bits,        *)
+(* whatever the encoding. In the "ZMM view" (OPERAND_CLAUSES_ZMM), every     *)
+(* operand is rooted at ZMMn (YMMn is ZMMn :> zerotop_256 anyway), so that   *)
+(* the facts record the upper bits that narrower writes clear, as code       *)
+(* mixing 512-bit and narrower accesses to a register needs. Both are        *)
+(* theorems; x86_zmm_view chooses which normal form X86_CONV produces, and   *)
+(* the YMM view refuses 512-bit operands.                                    *)
+(* ------------------------------------------------------------------------- *)
+
 let OPERAND_CLAUSES = prove
  (`OPERAND128(%_% xmm0) s = YMM0 :> zerotop_128  /\
    OPERAND128(%_% xmm1) s = YMM1 :> zerotop_128  /\
@@ -4215,6 +4859,22 @@ let OPERAND_CLAUSES = prove
    OPERAND128(%_% xmm13) s = YMM13 :> zerotop_128  /\
    OPERAND128(%_% xmm14) s = YMM14 :> zerotop_128  /\
    OPERAND128(%_% xmm15) s = YMM15 :> zerotop_128  /\
+   OPERAND128(%_% xmm16) s = YMM16 :> zerotop_128  /\
+   OPERAND128(%_% xmm17) s = YMM17 :> zerotop_128  /\
+   OPERAND128(%_% xmm18) s = YMM18 :> zerotop_128  /\
+   OPERAND128(%_% xmm19) s = YMM19 :> zerotop_128  /\
+   OPERAND128(%_% xmm20) s = YMM20 :> zerotop_128  /\
+   OPERAND128(%_% xmm21) s = YMM21 :> zerotop_128  /\
+   OPERAND128(%_% xmm22) s = YMM22 :> zerotop_128  /\
+   OPERAND128(%_% xmm23) s = YMM23 :> zerotop_128  /\
+   OPERAND128(%_% xmm24) s = YMM24 :> zerotop_128  /\
+   OPERAND128(%_% xmm25) s = YMM25 :> zerotop_128  /\
+   OPERAND128(%_% xmm26) s = YMM26 :> zerotop_128  /\
+   OPERAND128(%_% xmm27) s = YMM27 :> zerotop_128  /\
+   OPERAND128(%_% xmm28) s = YMM28 :> zerotop_128  /\
+   OPERAND128(%_% xmm29) s = YMM29 :> zerotop_128  /\
+   OPERAND128(%_% xmm30) s = YMM30 :> zerotop_128  /\
+   OPERAND128(%_% xmm31) s = YMM31 :> zerotop_128  /\
    OPERAND128 (Memop Word128 bsid) s =
     memory :> bytes128 (bsid_semantics bsid s) /\
    OPERAND128_SSE(%_% xmm0) s = YMM0_SSE :> bottom_128  /\
@@ -4251,6 +4911,22 @@ let OPERAND_CLAUSES = prove
    OPERAND256(%_% ymm13) s = YMM13  /\
    OPERAND256(%_% ymm14) s = YMM14  /\
    OPERAND256(%_% ymm15) s = YMM15  /\
+   OPERAND256(%_% ymm16) s = YMM16  /\
+   OPERAND256(%_% ymm17) s = YMM17  /\
+   OPERAND256(%_% ymm18) s = YMM18  /\
+   OPERAND256(%_% ymm19) s = YMM19  /\
+   OPERAND256(%_% ymm20) s = YMM20  /\
+   OPERAND256(%_% ymm21) s = YMM21  /\
+   OPERAND256(%_% ymm22) s = YMM22  /\
+   OPERAND256(%_% ymm23) s = YMM23  /\
+   OPERAND256(%_% ymm24) s = YMM24  /\
+   OPERAND256(%_% ymm25) s = YMM25  /\
+   OPERAND256(%_% ymm26) s = YMM26  /\
+   OPERAND256(%_% ymm27) s = YMM27  /\
+   OPERAND256(%_% ymm28) s = YMM28  /\
+   OPERAND256(%_% ymm29) s = YMM29  /\
+   OPERAND256(%_% ymm30) s = YMM30  /\
+   OPERAND256(%_% ymm31) s = YMM31  /\
    OPERAND256 (Memop Word256 bsid) s =
     memory :> bytes256 (bsid_semantics bsid s) /\
    OPERAND64 (%rax) s = RAX /\
@@ -4293,6 +4969,22 @@ let OPERAND_CLAUSES = prove
    OPERAND32 (%r13d) s = R13 :> zerotop_32 /\
    OPERAND32 (%r14d) s = R14 :> zerotop_32 /\
    OPERAND32 (%r15d) s = R15 :> zerotop_32 /\
+   OPERAND32_FULL (%eax) s = RAX /\
+   OPERAND32_FULL (%ecx) s = RCX /\
+   OPERAND32_FULL (%edx) s = RDX /\
+   OPERAND32_FULL (%ebx) s = RBX /\
+   OPERAND32_FULL (%esp) s = RSP /\
+   OPERAND32_FULL (%ebp) s = RBP /\
+   OPERAND32_FULL (%esi) s = RSI /\
+   OPERAND32_FULL (%edi) s = RDI /\
+   OPERAND32_FULL (%r8d) s = R8 /\
+   OPERAND32_FULL (%r9d) s = R9 /\
+   OPERAND32_FULL (%r10d) s = R10 /\
+   OPERAND32_FULL (%r11d) s = R11 /\
+   OPERAND32_FULL (%r12d) s = R12 /\
+   OPERAND32_FULL (%r13d) s = R13 /\
+   OPERAND32_FULL (%r14d) s = R14 /\
+   OPERAND32_FULL (%r15d) s = R15 /\
    OPERAND32 (## n) s = rvalue(word n:32 word) /\
    OPERAND32 (Imm32 w32) s = rvalue w32 /\
    OPERAND32 (Imm16 w16) s = rvalue(word_sx w16) /\
@@ -4307,6 +4999,14 @@ let OPERAND_CLAUSES = prove
    OPERAND16 (%bp) s = RBP :> bottom_32 :> bottom_16 /\
    OPERAND16 (%si) s = RSI :> bottom_32 :> bottom_16 /\
    OPERAND16 (%di) s = RDI :> bottom_32 :> bottom_16 /\
+   OPERAND16 (% r8w) s =  R8 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (% r9w) s =  R9 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r10w) s = R10 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r11w) s = R11 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r12w) s = R12 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r13w) s = R13 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r14w) s = R14 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r15w) s = R15 :> bottom_32 :> bottom_16 /\
    OPERAND16 (Imm16 w16) s = rvalue w16 /\
    OPERAND16 (Imm8 w8) s = rvalue(word_sx w8) /\
    OPERAND16 (Memop Word bsid) s =
@@ -4342,6 +5042,7 @@ let OPERAND_CLAUSES = prove
               r8d; r9d; r10d; r11d; r12d; r13d; r14d; r15d;
               ax; cx; dx; bx; sp; bp; si; di; ah;
               al; ch; cl; dh; dl; bh; bl; spl; bpl; sil; dil;
+              r8w; r9w; r10w; r11w; r12w; r13w; r14w; r15w;
               r8b; r9b; r10b; r11b; r12b; r13b; r14b; r15b;
               EAX; ECX; EDX; EBX; ESP; EBP; ESI; EDI;
               R8D; R9D; R10D; R11D; R12D; R13D; R14D; R15D;
@@ -4350,6 +5051,8 @@ let OPERAND_CLAUSES = prove
               SPL; BPL; SIL; DIL;
               xmm0; xmm1; xmm2; xmm3; xmm4; xmm5; xmm6; xmm7;
               xmm8; xmm9; xmm10; xmm11; xmm12; xmm13; xmm14; xmm15;
+              xmm16; xmm17; xmm18; xmm19; xmm20; xmm21; xmm22; xmm23;
+              xmm24; xmm25; xmm26; xmm27; xmm28; xmm29; xmm30; xmm31;
               XMM0; XMM1; XMM2; XMM3; XMM4; XMM5; XMM6; XMM7; XMM8;
               XMM9; XMM10; XMM11; XMM12; XMM13; XMM14; XMM15;
               XMM0_SSE; XMM1_SSE; XMM2_SSE; XMM3_SSE;
@@ -4358,6 +5061,291 @@ let OPERAND_CLAUSES = prove
               XMM12_SSE; XMM13_SSE; XMM14_SSE; XMM15_SSE;
               ymm0; ymm1; ymm2; ymm3; ymm4; ymm5; ymm6; ymm7;
               ymm8; ymm9; ymm10; ymm11; ymm12; ymm13; ymm14; ymm15;
+              ymm16; ymm17; ymm18; ymm19; ymm20; ymm21; ymm22; ymm23;
+              ymm24; ymm25; ymm26; ymm27; ymm28; ymm29; ymm30; ymm31;
+              zmm0; zmm1; zmm2; zmm3; zmm4; zmm5; zmm6; zmm7;
+              zmm8; zmm9; zmm10; zmm11; zmm12; zmm13; zmm14; zmm15;
+              zmm16; zmm17; zmm18; zmm19; zmm20; zmm21; zmm22; zmm23;
+              zmm24; zmm25; zmm26; zmm27; zmm28; zmm29; zmm30; zmm31;
+              YMM0; YMM1; YMM2; YMM3; YMM4; YMM5; YMM6; YMM7; YMM8;
+              YMM9; YMM10; YMM11; YMM12; YMM13; YMM14; YMM15;
+              YMM16; YMM17; YMM18; YMM19; YMM20; YMM21; YMM22; YMM23;
+              YMM24; YMM25; YMM26; YMM27; YMM28; YMM29; YMM30; YMM31;
+              YMM0_SSE; YMM1_SSE; YMM2_SSE; YMM3_SSE;
+              YMM4_SSE; YMM5_SSE; YMM6_SSE; YMM7_SSE;
+              YMM8_SSE; YMM9_SSE; YMM10_SSE; YMM11_SSE;
+              YMM12_SSE; YMM13_SSE; YMM14_SSE; YMM15_SSE;
+              ZMM0; ZMM1; ZMM2; ZMM3; ZMM4; ZMM5; ZMM6; ZMM7; ZMM8;
+              ZMM9; ZMM10; ZMM11; ZMM12; ZMM13; ZMM14; ZMM15;
+              ZMM16; ZMM17; ZMM18; ZMM19; ZMM20; ZMM21; ZMM22; ZMM23;
+              ZMM24; ZMM25; ZMM26; ZMM27; ZMM28; ZMM29; ZMM30; ZMM31] THEN
+  REWRITE_TAC[simple_immediate; base_displacement; QWORD] THEN
+  REWRITE_TAC[OPERAND512; OPERAND256; OPERAND128; OPERAND128_SSE; OPERAND64; OPERAND32; OPERAND16; OPERAND8;
+              register_size; regsize; simdregister_size; simdregsize;
+              SIMD512; SIMD256; SIMD128; SIMD128_SSE; GPR64; GPR32_Z; GPR32;
+              GPR16; GPR8; OPERAND32_FULL; GPR32_FULL] THEN
+  REWRITE_TAC[COMPONENT_COMPOSE_ASSOC]);;
+
+
+let OPERAND_CLAUSES_ZMM = prove
+ (`OPERAND128(%_% xmm0) s = (ZMM0 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm1) s = (ZMM1 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm2) s = (ZMM2 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm3) s = (ZMM3 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm4) s = (ZMM4 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm5) s = (ZMM5 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm6) s = (ZMM6 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm7) s = (ZMM7 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm8) s = (ZMM8 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm9) s = (ZMM9 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm10) s = (ZMM10 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm11) s = (ZMM11 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm12) s = (ZMM12 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm13) s = (ZMM13 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm14) s = (ZMM14 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm15) s = (ZMM15 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm16) s = (ZMM16 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm17) s = (ZMM17 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm18) s = (ZMM18 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm19) s = (ZMM19 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm20) s = (ZMM20 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm21) s = (ZMM21 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm22) s = (ZMM22 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm23) s = (ZMM23 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm24) s = (ZMM24 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm25) s = (ZMM25 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm26) s = (ZMM26 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm27) s = (ZMM27 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm28) s = (ZMM28 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm29) s = (ZMM29 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm30) s = (ZMM30 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128(%_% xmm31) s = (ZMM31 :> zerotop_256) :> zerotop_128  /\
+   OPERAND128 (Memop Word128 bsid) s =
+    memory :> bytes128 (bsid_semantics bsid s) /\
+   OPERAND128_SSE(%_% xmm0) s = (ZMM0 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm1) s = (ZMM1 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm2) s = (ZMM2 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm3) s = (ZMM3 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm4) s = (ZMM4 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm5) s = (ZMM5 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm6) s = (ZMM6 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm7) s = (ZMM7 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm8) s = (ZMM8 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm9) s = (ZMM9 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm10) s = (ZMM10 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm11) s = (ZMM11 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm12) s = (ZMM12 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm13) s = (ZMM13 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm14) s = (ZMM14 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE(%_% xmm15) s = (ZMM15 :> bottom_256) :> bottom_128  /\
+   OPERAND128_SSE (Memop Word128 bsid) s =
+    memory :> bytes128 (bsid_semantics bsid s) /\
+   OPERAND256(%_% ymm0) s = ZMM0 :> zerotop_256  /\
+   OPERAND256(%_% ymm1) s = ZMM1 :> zerotop_256  /\
+   OPERAND256(%_% ymm2) s = ZMM2 :> zerotop_256  /\
+   OPERAND256(%_% ymm3) s = ZMM3 :> zerotop_256  /\
+   OPERAND256(%_% ymm4) s = ZMM4 :> zerotop_256  /\
+   OPERAND256(%_% ymm5) s = ZMM5 :> zerotop_256  /\
+   OPERAND256(%_% ymm6) s = ZMM6 :> zerotop_256  /\
+   OPERAND256(%_% ymm7) s = ZMM7 :> zerotop_256  /\
+   OPERAND256(%_% ymm8) s = ZMM8 :> zerotop_256  /\
+   OPERAND256(%_% ymm9) s = ZMM9 :> zerotop_256  /\
+   OPERAND256(%_% ymm10) s = ZMM10 :> zerotop_256  /\
+   OPERAND256(%_% ymm11) s = ZMM11 :> zerotop_256  /\
+   OPERAND256(%_% ymm12) s = ZMM12 :> zerotop_256  /\
+   OPERAND256(%_% ymm13) s = ZMM13 :> zerotop_256  /\
+   OPERAND256(%_% ymm14) s = ZMM14 :> zerotop_256  /\
+   OPERAND256(%_% ymm15) s = ZMM15 :> zerotop_256  /\
+   OPERAND256(%_% ymm16) s = ZMM16 :> zerotop_256  /\
+   OPERAND256(%_% ymm17) s = ZMM17 :> zerotop_256  /\
+   OPERAND256(%_% ymm18) s = ZMM18 :> zerotop_256  /\
+   OPERAND256(%_% ymm19) s = ZMM19 :> zerotop_256  /\
+   OPERAND256(%_% ymm20) s = ZMM20 :> zerotop_256  /\
+   OPERAND256(%_% ymm21) s = ZMM21 :> zerotop_256  /\
+   OPERAND256(%_% ymm22) s = ZMM22 :> zerotop_256  /\
+   OPERAND256(%_% ymm23) s = ZMM23 :> zerotop_256  /\
+   OPERAND256(%_% ymm24) s = ZMM24 :> zerotop_256  /\
+   OPERAND256(%_% ymm25) s = ZMM25 :> zerotop_256  /\
+   OPERAND256(%_% ymm26) s = ZMM26 :> zerotop_256  /\
+   OPERAND256(%_% ymm27) s = ZMM27 :> zerotop_256  /\
+   OPERAND256(%_% ymm28) s = ZMM28 :> zerotop_256  /\
+   OPERAND256(%_% ymm29) s = ZMM29 :> zerotop_256  /\
+   OPERAND256(%_% ymm30) s = ZMM30 :> zerotop_256  /\
+   OPERAND256(%_% ymm31) s = ZMM31 :> zerotop_256  /\
+   OPERAND256 (Memop Word256 bsid) s =
+    memory :> bytes256 (bsid_semantics bsid s) /\
+   OPERAND512(%_% zmm0) s = ZMM0  /\
+   OPERAND512(%_% zmm1) s = ZMM1  /\
+   OPERAND512(%_% zmm2) s = ZMM2  /\
+   OPERAND512(%_% zmm3) s = ZMM3  /\
+   OPERAND512(%_% zmm4) s = ZMM4  /\
+   OPERAND512(%_% zmm5) s = ZMM5  /\
+   OPERAND512(%_% zmm6) s = ZMM6  /\
+   OPERAND512(%_% zmm7) s = ZMM7  /\
+   OPERAND512(%_% zmm8) s = ZMM8  /\
+   OPERAND512(%_% zmm9) s = ZMM9  /\
+   OPERAND512(%_% zmm10) s = ZMM10  /\
+   OPERAND512(%_% zmm11) s = ZMM11  /\
+   OPERAND512(%_% zmm12) s = ZMM12  /\
+   OPERAND512(%_% zmm13) s = ZMM13  /\
+   OPERAND512(%_% zmm14) s = ZMM14  /\
+   OPERAND512(%_% zmm15) s = ZMM15  /\
+   OPERAND512(%_% zmm16) s = ZMM16  /\
+   OPERAND512(%_% zmm17) s = ZMM17  /\
+   OPERAND512(%_% zmm18) s = ZMM18  /\
+   OPERAND512(%_% zmm19) s = ZMM19  /\
+   OPERAND512(%_% zmm20) s = ZMM20  /\
+   OPERAND512(%_% zmm21) s = ZMM21  /\
+   OPERAND512(%_% zmm22) s = ZMM22  /\
+   OPERAND512(%_% zmm23) s = ZMM23  /\
+   OPERAND512(%_% zmm24) s = ZMM24  /\
+   OPERAND512(%_% zmm25) s = ZMM25  /\
+   OPERAND512(%_% zmm26) s = ZMM26  /\
+   OPERAND512(%_% zmm27) s = ZMM27  /\
+   OPERAND512(%_% zmm28) s = ZMM28  /\
+   OPERAND512(%_% zmm29) s = ZMM29  /\
+   OPERAND512(%_% zmm30) s = ZMM30  /\
+   OPERAND512(%_% zmm31) s = ZMM31  /\
+   OPERAND512 (Memop Word512 bsid) s =
+    memory :> bytes512 (bsid_semantics bsid s) /\
+   OPERAND64 (%rax) s = RAX /\
+   OPERAND64 (%rcx) s = RCX /\
+   OPERAND64 (%rdx) s = RDX /\
+   OPERAND64 (%rbx) s = RBX /\
+   OPERAND64 (%rsp) s = RSP /\
+   OPERAND64 (%rbp) s = RBP /\
+   OPERAND64 (%rsi) s = RSI /\
+   OPERAND64 (%rdi) s = RDI /\
+   OPERAND64 (% r8) s =  R8 /\
+   OPERAND64 (% r9) s =  R9 /\
+   OPERAND64 (%r10) s = R10 /\
+   OPERAND64 (%r11) s = R11 /\
+   OPERAND64 (%r12) s = R12 /\
+   OPERAND64 (%r13) s = R13 /\
+   OPERAND64 (%r14) s = R14 /\
+   OPERAND64 (%r15) s = R15 /\
+   OPERAND64 (## n) s = rvalue(word_sx(word n:32 word)) /\
+   OPERAND64 (Imm64 w64) s = rvalue w64 /\
+   OPERAND64 (Imm32 w32) s = rvalue(word_sx w32) /\
+   OPERAND64 (Imm16 w16) s = rvalue(word_sx w16) /\
+   OPERAND64 (Imm8 w8) s = rvalue(word_sx w8) /\
+   OPERAND64 (QWORD bsid) s = memory :> bytes64 (bsid_semantics bsid s) /\
+   OPERAND64 (Memop Quadword bsid) s =
+    memory :> bytes64 (bsid_semantics bsid s) /\
+   OPERAND32 (%eax) s = RAX :> zerotop_32 /\
+   OPERAND32 (%ecx) s = RCX :> zerotop_32 /\
+   OPERAND32 (%edx) s = RDX :> zerotop_32 /\
+   OPERAND32 (%ebx) s = RBX :> zerotop_32 /\
+   OPERAND32 (%esp) s = RSP :> zerotop_32 /\
+   OPERAND32 (%ebp) s = RBP :> zerotop_32 /\
+   OPERAND32 (%esi) s = RSI :> zerotop_32 /\
+   OPERAND32 (%edi) s = RDI :> zerotop_32 /\
+   OPERAND32 (%r8d) s =  R8 :> zerotop_32 /\
+   OPERAND32 (%r9d) s =  R9 :> zerotop_32 /\
+   OPERAND32 (%r10d) s = R10 :> zerotop_32 /\
+   OPERAND32 (%r11d) s = R11 :> zerotop_32 /\
+   OPERAND32 (%r12d) s = R12 :> zerotop_32 /\
+   OPERAND32 (%r13d) s = R13 :> zerotop_32 /\
+   OPERAND32 (%r14d) s = R14 :> zerotop_32 /\
+   OPERAND32 (%r15d) s = R15 :> zerotop_32 /\
+   OPERAND32_FULL (%eax) s = RAX /\
+   OPERAND32_FULL (%ecx) s = RCX /\
+   OPERAND32_FULL (%edx) s = RDX /\
+   OPERAND32_FULL (%ebx) s = RBX /\
+   OPERAND32_FULL (%esp) s = RSP /\
+   OPERAND32_FULL (%ebp) s = RBP /\
+   OPERAND32_FULL (%esi) s = RSI /\
+   OPERAND32_FULL (%edi) s = RDI /\
+   OPERAND32_FULL (%r8d) s = R8 /\
+   OPERAND32_FULL (%r9d) s = R9 /\
+   OPERAND32_FULL (%r10d) s = R10 /\
+   OPERAND32_FULL (%r11d) s = R11 /\
+   OPERAND32_FULL (%r12d) s = R12 /\
+   OPERAND32_FULL (%r13d) s = R13 /\
+   OPERAND32_FULL (%r14d) s = R14 /\
+   OPERAND32_FULL (%r15d) s = R15 /\
+   OPERAND32 (## n) s = rvalue(word n:32 word) /\
+   OPERAND32 (Imm32 w32) s = rvalue w32 /\
+   OPERAND32 (Imm16 w16) s = rvalue(word_sx w16) /\
+   OPERAND32 (Imm8 w8) s = rvalue(word_sx w8) /\
+   OPERAND32 (Memop Doubleword bsid) s =
+    memory :> bytes32 (bsid_semantics bsid s) /\
+   OPERAND16 (%ax) s = RAX :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%cx) s = RCX :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%dx) s = RDX :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%bx) s = RBX :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%sp) s = RSP :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%bp) s = RBP :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%si) s = RSI :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%di) s = RDI :> bottom_32 :> bottom_16 /\
+   OPERAND16 (% r8w) s =  R8 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (% r9w) s =  R9 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r10w) s = R10 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r11w) s = R11 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r12w) s = R12 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r13w) s = R13 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r14w) s = R14 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (%r15w) s = R15 :> bottom_32 :> bottom_16 /\
+   OPERAND16 (Imm16 w16) s = rvalue w16 /\
+   OPERAND16 (Imm8 w8) s = rvalue(word_sx w8) /\
+   OPERAND16 (Memop Word bsid) s =
+    memory :> bytes16 (bsid_semantics bsid s) /\
+   OPERAND8 (%al) s = RAX :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%cl) s = RCX :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%dl) s = RDX :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%bl) s = RBX :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%spl) s = RSP :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%bpl) s = RBP :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%sil) s = RSI :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%dil) s = RDI :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (% r8b) s =  R8 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (% r9b) s =  R9 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r10b) s = R10 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r11b) s = R11 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r12b) s = R12 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r13b) s = R13 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r14b) s = R14 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%r15b) s = R15 :> bottom_32 :> bottom_16 :> bottom_8 /\
+   OPERAND8 (%ah) s = RAX :> bottom_32 :> bottom_16 :> top_8 /\
+   OPERAND8 (%ch) s = RCX :> bottom_32 :> bottom_16 :> top_8 /\
+   OPERAND8 (%dh) s = RDX :> bottom_32 :> bottom_16 :> top_8 /\
+   OPERAND8 (%bh) s = RBX :> bottom_32 :> bottom_16 :> top_8 /\
+   OPERAND8 (Imm8 w8) s = rvalue w8 /\
+   OPERAND8 (Memop Byte bsid) s =
+    memory :> bytes8 (bsid_semantics bsid s)`,
+  REWRITE_TAC[rax;  rcx;  rdx;  rbx;  rsp;  rbp;  rsi;  rdi;
+              r8;   r9;  r10;  r11;  r12;  r13;  r14;  r15;
+              RAX;  RCX;  RDX;  RBX;  RSP;  RBP;  RSI;  RDI;
+              R8;   R9;  R10;  R11;  R12;  R13;  R14;  R15;
+              eax; ecx; edx; ebx; esp; ebp; esi; edi;
+              r8d; r9d; r10d; r11d; r12d; r13d; r14d; r15d;
+              ax; cx; dx; bx; sp; bp; si; di; ah;
+              al; ch; cl; dh; dl; bh; bl; spl; bpl; sil; dil;
+              r8w; r9w; r10w; r11w; r12w; r13w; r14w; r15w;
+              r8b; r9b; r10b; r11b; r12b; r13b; r14b; r15b;
+              EAX; ECX; EDX; EBX; ESP; EBP; ESI; EDI;
+              R8D; R9D; R10D; R11D; R12D; R13D; R14D; R15D;
+              AX; CX; DX; BX; SP; BP; SI; DI;
+              AH; AL; BH; BL; CH; CL; DH; DL;
+              SPL; BPL; SIL; DIL;
+              xmm0; xmm1; xmm2; xmm3; xmm4; xmm5; xmm6; xmm7;
+              xmm8; xmm9; xmm10; xmm11; xmm12; xmm13; xmm14; xmm15;
+              xmm16; xmm17; xmm18; xmm19; xmm20; xmm21; xmm22; xmm23;
+              xmm24; xmm25; xmm26; xmm27; xmm28; xmm29; xmm30; xmm31;
+              XMM0; XMM1; XMM2; XMM3; XMM4; XMM5; XMM6; XMM7; XMM8;
+              XMM9; XMM10; XMM11; XMM12; XMM13; XMM14; XMM15;
+              XMM0_SSE; XMM1_SSE; XMM2_SSE; XMM3_SSE;
+              XMM4_SSE; XMM5_SSE; XMM6_SSE; XMM7_SSE;
+              XMM8_SSE; XMM9_SSE; XMM10_SSE; XMM11_SSE;
+              XMM12_SSE; XMM13_SSE; XMM14_SSE; XMM15_SSE;
+              ymm0; ymm1; ymm2; ymm3; ymm4; ymm5; ymm6; ymm7;
+              ymm8; ymm9; ymm10; ymm11; ymm12; ymm13; ymm14; ymm15;
+              ymm16; ymm17; ymm18; ymm19; ymm20; ymm21; ymm22; ymm23;
+              ymm24; ymm25; ymm26; ymm27; ymm28; ymm29; ymm30; ymm31;
+              zmm0; zmm1; zmm2; zmm3; zmm4; zmm5; zmm6; zmm7;
+              zmm8; zmm9; zmm10; zmm11; zmm12; zmm13; zmm14; zmm15;
+              zmm16; zmm17; zmm18; zmm19; zmm20; zmm21; zmm22; zmm23;
+              zmm24; zmm25; zmm26; zmm27; zmm28; zmm29; zmm30; zmm31;
               YMM0; YMM1; YMM2; YMM3; YMM4; YMM5; YMM6; YMM7; YMM8;
               YMM9; YMM10; YMM11; YMM12; YMM13; YMM14; YMM15;
               YMM0_SSE; YMM1_SSE; YMM2_SSE; YMM3_SSE;
@@ -4365,12 +5353,27 @@ let OPERAND_CLAUSES = prove
               YMM8_SSE; YMM9_SSE; YMM10_SSE; YMM11_SSE;
               YMM12_SSE; YMM13_SSE; YMM14_SSE; YMM15_SSE;
               ZMM0; ZMM1; ZMM2; ZMM3; ZMM4; ZMM5; ZMM6; ZMM7; ZMM8;
-              ZMM9; ZMM10; ZMM11; ZMM12; ZMM13; ZMM14; ZMM15] THEN
+              ZMM9; ZMM10; ZMM11; ZMM12; ZMM13; ZMM14; ZMM15;
+              ZMM16; ZMM17; ZMM18; ZMM19; ZMM20; ZMM21; ZMM22; ZMM23;
+              ZMM24; ZMM25; ZMM26; ZMM27; ZMM28; ZMM29; ZMM30; ZMM31] THEN
   REWRITE_TAC[simple_immediate; base_displacement; QWORD] THEN
-  REWRITE_TAC[OPERAND256; OPERAND128; OPERAND128_SSE; OPERAND64; OPERAND32; OPERAND16; OPERAND8;
+  REWRITE_TAC[OPERAND512; OPERAND256; OPERAND128; OPERAND128_SSE; OPERAND64; OPERAND32; OPERAND16; OPERAND8;
               register_size; regsize; simdregister_size; simdregsize;
-              SIMD256; SIMD128; SIMD128_SSE; GPR64; GPR32_Z; GPR32; GPR16; GPR8] THEN
+              SIMD512; SIMD256; SIMD128; SIMD128_SSE; GPR64; GPR32_Z; GPR32;
+              GPR16; GPR8; OPERAND32_FULL; GPR32_FULL] THEN
   REWRITE_TAC[COMPONENT_COMPOSE_ASSOC]);;
+
+let x86_zmm_view = ref false;;
+
+(*** Run a tactic in the ZMM view, restoring the previous view afterwards ***)
+
+let X86_ZMM_VIEW_TAC (tac:tactic) : tactic =
+  fun g ->
+    let old = !x86_zmm_view in
+    x86_zmm_view := true;
+    try let r = tac g in x86_zmm_view := old; r
+    with e -> x86_zmm_view := old; raise e;;
+
 
 (* ------------------------------------------------------------------------- *)
 (* Some forms with a comprehensible carry flag; currently 64-bit only.       *)
@@ -4527,7 +5530,7 @@ let x86_BTC_ALT = prove
         let b = bit c x in
         (dest := word_xor x (word_shl (word 1) c) ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`,
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`,
   REWRITE_TAC[x86_BTC] THEN CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   REWRITE_TAC[FUN_EQ_THM; seq; assign; UNWIND_THM1] THEN
   X_GEN_TAC `s':x86state` THEN
@@ -4547,7 +5550,7 @@ let x86_BTR_ALT = prove
         let b = bit c x in
         (dest := word_and x (word_not(word_shl (word 1) c)) ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`,
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`,
   REWRITE_TAC[x86_BTR] THEN CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   REWRITE_TAC[FUN_EQ_THM; seq; assign; UNWIND_THM1] THEN
   X_GEN_TAC `s':x86state` THEN
@@ -4568,7 +5571,7 @@ let x86_BTS_ALT = prove
         let b = bit c x in
         (dest := word_or x (word_shl (word 1) c) ,,
          CF := b ,,
-         UNDEFINED_VALUES[SF;PF;OF;AF]) s`,
+         UNDEFINED_VALUES[ZF;SF;PF;OF;AF]) s`,
   REWRITE_TAC[x86_BTS] THEN CONV_TAC(TOP_DEPTH_CONV let_CONV) THEN
   REWRITE_TAC[FUN_EQ_THM; seq; assign; UNWIND_THM1] THEN
   X_GEN_TAC `s':x86state` THEN
@@ -4648,6 +5651,7 @@ let x86_VPERMQ_ALT = EXPAND_SIMD_RULE x86_VPERMQ;;
 let x86_VPERM2I128_ALT = EXPAND_SIMD_RULE x86_VPERM2I128;;
 let x86_VPCMPGTD_ALT = EXPAND_SIMD_RULE x86_VPCMPGTD;;
 let x86_VPCMPGTW_ALT = EXPAND_SIMD_RULE x86_VPCMPGTW;;
+let x86_VPCMPEQW_ALT = EXPAND_SIMD_RULE x86_VPCMPEQW;;
 let x86_VPACKUSWB_ALT =
   (CONV_RULE (TOP_DEPTH_CONV WORD_SIMPLE_SUBWORD_CONV) o
    CONV_RULE NUM_REDUCE_CONV o
@@ -4673,6 +5677,7 @@ let x86_VPMOVZXBD_ALT = EXPAND_SIMD_RULE x86_VPMOVZXBD;;
 let x86_VPMOVZXBW_ALT = EXPAND_SIMD_RULE x86_VPMOVZXBW;;
 let x86_VPTEST_ALT = x86_VPTEST;;
 let x86_VZEROUPPER_ALT = x86_VZEROUPPER;;
+
 let x86_VPMULDQ_ALT = EXPAND_SIMD_RULE x86_VPMULDQ;;
 let x86_VPMULHRSW_ALT = EXPAND_SIMD_RULE x86_VPMULHRSW;;
 let x86_VPMULHUW_ALT = EXPAND_SIMD_RULE x86_VPMULHUW;;
@@ -4680,6 +5685,7 @@ let x86_VPMULHW_ALT = EXPAND_SIMD_RULE x86_VPMULHW;;
 let x86_VPMULLD_ALT = EXPAND_SIMD_RULE x86_VPMULLD;;
 let x86_VPMULLW_ALT = EXPAND_SIMD_RULE x86_VPMULLW;;
 let x86_VPSHUFB_ALT = EXPAND_SIMD_RULE x86_VPSHUFB;;
+let x86_VPSHUFD_ALT = EXPAND_SIMD_RULE x86_VPSHUFD;;
 let x86_VPSLLD_ALT = EXPAND_SIMD_RULE x86_VPSLLD;;
 let x86_VPSLLVD_ALT = EXPAND_SIMD_RULE x86_VPSLLVD;;
 let x86_VPSLLQ_ALT = EXPAND_SIMD_RULE x86_VPSLLQ;;
@@ -4698,47 +5704,160 @@ let x86_VPSRAW_ALT = EXPAND_SIMD_RULE x86_VPSRAW;;
 let x86_VPSRLW_ALT = EXPAND_SIMD_RULE x86_VPSRLW;;
 let x86_VPUNPCKHQDQ_ALT = EXPAND_SIMD_RULE x86_VPUNPCKHQDQ;;
 let x86_VPUNPCKLQDQ_ALT = EXPAND_SIMD_RULE x86_VPUNPCKLQDQ;;
+let x86_VPROLQ_ALT = EXPAND_SIMD_RULE x86_VPROLQ;;
+let x86_VPROLVQ_ALT = EXPAND_SIMD_RULE x86_VPROLVQ;;
+let x86_VPERMQV_ALT = EXPAND_SIMD_RULE x86_VPERMQV;;
+
+(*** For 32-bit and 64-bit operands the count is "n MOD 32" or "n MOD 64",
+ *** so the test for a count larger than the operand size is always false.
+ ***)
+
+let x86_SHLD_ALT,x86_SHRD_ALT =
+  let lemma = prove
+   (`(!n. dimindex(:64) < n MOD 64 <=> F) /\
+     (!n. dimindex(:32) < n MOD 32 <=> F)`,
+    REWRITE_TAC[DIMINDEX_64; DIMINDEX_32; NOT_LT] THEN
+    REPEAT STRIP_TAC THEN MATCH_MP_TAC LT_IMP_LE THEN
+    REWRITE_TAC[MOD_LT_EQ] THEN CONV_TAC NUM_REDUCE_CONV) in
+  let mk def =
+    let inst ty m =
+      let th = SPEC_ALL (INST_TYPE [ty,`:N`] def) in
+      let c' = mk_comb(mk_comb(`(MOD)`,`n:num`),m) in
+      GEN_ALL(PURE_REWRITE_RULE[lemma; COND_CLAUSES] (INST [c',`c:num`] th)) in
+    CONJ (inst `:64` `64`) (inst `:32` `32`) in
+  mk x86_SHLD,mk x86_SHRD;;
+
+let x86_SHL_ALT,x86_SHR_ALT =
+  let lemma = prove
+   (`(!n. dimindex(:64) <= n MOD 64 <=> F) /\
+     (!n. dimindex(:32) <= n MOD 32 <=> F)`,
+    REWRITE_TAC[DIMINDEX_64; DIMINDEX_32; NOT_LE; MOD_LT_EQ] THEN
+    CONV_TAC NUM_REDUCE_CONV) in
+  let mk def =
+    let inst ty m =
+      let th = SPEC_ALL (INST_TYPE [ty,`:N`] def) in
+      let c' = mk_comb(mk_comb(`(MOD)`,`n:num`),m) in
+      GEN_ALL(PURE_REWRITE_RULE[lemma; COND_CLAUSES] (INST [c',`c:num`] th)) in
+    end_itlist CONJ [inst `:64` `64`; inst `:32` `32`;
+                     INST_TYPE [`:16`,`:N`] def; INST_TYPE [`:8`,`:N`] def] in
+  mk x86_SHL,mk x86_SHR;;
+
+(*** VZEROUPPER as writes of ZMM0-15, for the ZMM view ***)
+
+let x86_VZEROUPPER_ZMM = prove
+ (`!s:x86state.
+     x86_VZEROUPPER s =
+      (ZMM0  := (word_zx(word_subword (read ZMM0  s) (0,128):int128):int512) ,,
+       ZMM1  := (word_zx(word_subword (read ZMM1  s) (0,128):int128):int512) ,,
+       ZMM2  := (word_zx(word_subword (read ZMM2  s) (0,128):int128):int512) ,,
+       ZMM3  := (word_zx(word_subword (read ZMM3  s) (0,128):int128):int512) ,,
+       ZMM4  := (word_zx(word_subword (read ZMM4  s) (0,128):int128):int512) ,,
+       ZMM5  := (word_zx(word_subword (read ZMM5  s) (0,128):int128):int512) ,,
+       ZMM6  := (word_zx(word_subword (read ZMM6  s) (0,128):int128):int512) ,,
+       ZMM7  := (word_zx(word_subword (read ZMM7  s) (0,128):int128):int512) ,,
+       ZMM8  := (word_zx(word_subword (read ZMM8  s) (0,128):int128):int512) ,,
+       ZMM9  := (word_zx(word_subword (read ZMM9  s) (0,128):int128):int512) ,,
+       ZMM10 := (word_zx(word_subword (read ZMM10 s) (0,128):int128):int512) ,,
+       ZMM11 := (word_zx(word_subword (read ZMM11 s) (0,128):int128):int512) ,,
+       ZMM12 := (word_zx(word_subword (read ZMM12 s) (0,128):int128):int512) ,,
+       ZMM13 := (word_zx(word_subword (read ZMM13 s) (0,128):int128):int512) ,,
+       ZMM14 := (word_zx(word_subword (read ZMM14 s) (0,128):int128):int512) ,,
+       ZMM15 := (word_zx(word_subword (read ZMM15 s) (0,128):int128):int512)) s`,
+  let lemma = prove
+   (`!x:int512.
+       word_zx(word_zx(word_subword (word_zx x:int256) (0,128):int128)
+               :int256):int512 =
+       word_zx(word_subword x (0,128):int128)`,
+    CONV_TAC WORD_BLAST) in
+  REWRITE_TAC[x86_VZEROUPPER;
+              YMM0; YMM1; YMM2; YMM3; YMM4; YMM5; YMM6; YMM7;
+              YMM8; YMM9; YMM10; YMM11; YMM12; YMM13; YMM14; YMM15] THEN
+  REWRITE_TAC[ASSIGN_ZEROTOP_256; READ_ZEROTOP_256; lemma]);;
+
+let X86_OPERATION_CLAUSE =
+  CONV_RULE (TOP_DEPTH_CONV WORD_SIMPLE_SUBWORD_CONV) o
+  REWRITE_RULE[WORD_ZX_TRIVIAL] o
+  CONV_RULE(TOP_DEPTH_CONV let_CONV) o SPEC_ALL;;
 
 let X86_OPERATION_CLAUSES =
-  map (CONV_RULE (TOP_DEPTH_CONV WORD_SIMPLE_SUBWORD_CONV) o
-       REWRITE_RULE[WORD_ZX_TRIVIAL] o
-       CONV_RULE(TOP_DEPTH_CONV let_CONV) o SPEC_ALL)
+  map X86_OPERATION_CLAUSE
    [x86_ADC_ALT; x86_ADCX_ALT; x86_ADOX_ALT; x86_ADD_ALT;
     x86_AESDEC; x86_AESDECLAST; x86_AESENC; x86_AESENCLAST;
     x86_AESKEYGENASSIST; x86_AND;
     x86_BSF; x86_BSR; x86_BSWAP; x86_BT; x86_BTC_ALT; x86_BTR_ALT; x86_BTS_ALT;
     x86_CALL_ALT; x86_CLC; x86_CLD; x86_CMC; x86_CMOV; x86_CMP_ALT; x86_DEC;
-    x86_ENDBR64; x86_IMUL; x86_IMUL2; x86_IMUL3; x86_INC; x86_LEA; x86_LZCNT;
+    x86_ENDBR64; x86_IMUL; x86_IMUL2; x86_IMUL3; x86_INC; x86_LEA; x86_LEAVE; x86_LZCNT;
     x86_MOV; x86_MOVAPS; x86_MOVDQA; x86_MOVDQU; x86_MOVD; x86_MOVQ; x86_VMOVD; x86_VMOVQ;
     x86_VMOVHPD; x86_MOVSX; x86_MOVUPS; x86_MOVSB_ALT;
     x86_MOVZX; x86_MUL2; x86_MULX4; x86_NEG; x86_NOP; x86_NOP_N; x86_NOT; x86_OR;
-    x86_PADDD_ALT; x86_PADDQ_ALT; x86_PAND; x86_PBLENDW_ALT; x86_PCMPGTD_ALT; x86_PCMPGTW_ALT;
+    x86_PADDD_ALT; x86_PADDQ_ALT; x86_PAND; x86_PBLENDW_ALT; x86_PCLMULQDQ; x86_PCMPGTD_ALT; x86_PCMPGTW_ALT;
     x86_PEXT_ALT; x86_PINSRD; x86_PINSRQ; x86_PMOVMSKB_ALT; x86_POP_ALT; x86_POPCNT;
-    x86_PSHUFB_ALT; x86_PSHUFD_ALT; x86_PSRAD_ALT; x86_PSRLW_ALT; x86_PUSH_ALT; x86_PXOR;
+    x86_PSHUFB_ALT; x86_PSHUFD_ALT; x86_PSLLDQ; x86_PSRAD_ALT; x86_PSRLDQ; x86_PSRLW_ALT; x86_PUSH_ALT; x86_PXOR;
     x86_RCL; x86_RCR; x86_RET; x86_ROL; x86_ROR;
-    x86_SAR; x86_SBB_ALT; x86_SET; x86_SHL; x86_SHLD; x86_SHR; x86_SHRD;
+    x86_SAR; x86_SBB_ALT; x86_SET; x86_SHL_ALT; x86_SHLD_ALT; x86_SHR_ALT; x86_SHRD_ALT;
     x86_STC; x86_STD; x86_SUB_ALT; x86_TEST; x86_TZCNT; x86_XCHG; x86_XOR;
     (*** AVX2 instructions ***)
     x86_VPADDB_ALT; x86_VPADDD_ALT; x86_VPADDQ_ALT; x86_VPADDW_ALT; x86_VPMULHRSW_ALT; x86_VPMULHUW_ALT; x86_VPMULHW_ALT; x86_VPINSRD; x86_VPINSRQ; x86_VPINSRW; x86_VINSERTI128; x86_VEXTRACTI128;
-    x86_VPCMPGTD_ALT; x86_VPCMPGTW_ALT;
+    x86_VPCMPGTD_ALT; x86_VPCMPGTW_ALT; x86_VPCMPEQW_ALT;
     x86_VPEXTRD; x86_VPEXTRQ; x86_VPEXTRW; x86_VPMULLD_ALT; x86_VPMULLW_ALT; x86_VPSUBD_ALT; x86_VPSUBQ_ALT; x86_VPSUBW_ALT; x86_VPXOR;
     x86_VPAND; x86_VPANDN; x86_VPOR; x86_VPSRAD_ALT; x86_VPSRAW_ALT; x86_VPSRLD_ALT; x86_VPSRLDQ_ALT; x86_VPSRLVD_ALT; x86_VPSRLVQ_ALT; x86_VPSRLQ_ALT;
+    x86_VPTERNLOGD;
+    x86_VPTERNLOGQ; x86_VPXORQ; x86_VPROLQ_ALT; x86_VPROLVQ_ALT; x86_VPERMQV_ALT;
+    x86_VPBLENDMQ; x86_VMOVDQ64;
+    x86_VSHUFI64X2; x86_VINSERTI32X4; x86_VEXTRACTI32X4;
+    x86_KXNORW; x86_KSHIFTRW; x86_KSHIFTLW;
     x86_VPSRLW_ALT; x86_VPBROADCASTD_ALT; x86_VPBROADCASTW_ALT; x86_VPSLLD_ALT; x86_VPSLLVD_ALT; x86_VPSLLQ_ALT; x86_VPSLLW_ALT;
     x86_VMOVDQA_ALT; x86_VMOVDQU_ALT; x86_VPMADDUBSW_ALT; x86_VPMADDWD_ALT; x86_VPMULDQ_ALT; x86_VMOVSHDUP_ALT; x86_VMOVSLDUP_ALT;
     x86_VPACKUSWB_ALT; x86_VPBLENDVB_ALT;
-    x86_VPBLENDD_ALT; x86_VPBLENDW_ALT; x86_VPCLMULQDQ_ALT; x86_VPERMD_ALT; x86_VPERMQ_ALT; x86_VPSHUFB_ALT;
+    x86_VPBLENDD_ALT; x86_VPBLENDW_ALT; x86_VPCLMULQDQ_ALT; x86_VPERMD_ALT; x86_VPERMQ_ALT; x86_VPSHUFB_ALT; x86_VPSHUFD_ALT;
     x86_VPUNPCKLQDQ_ALT; x86_VPUNPCKHQDQ_ALT; x86_VPBROADCASTQ_ALT; x86_VPERM2I128_ALT;
     x86_VMOVMSKPS_ALT; x86_VPABSD_ALT; x86_VPMOVMSKB_ALT; x86_VPMOVSXBD_ALT;
     x86_VPMOVZXBD_ALT; x86_VPMOVZXBW_ALT; x86_VPSUBB_ALT; x86_VPTEST_ALT; x86_VZEROUPPER_ALT;
-    (*** 32/8-bit backups since the ALT forms are 64-bit only ***)
+    (*** 32/16/8-bit backups since the ALT forms are 64-bit only ***)
     INST_TYPE[`:32`,`:N`] x86_ADC;
+    INST_TYPE[`:16`,`:N`] x86_ADC;
+    INST_TYPE[`:8`,`:N`] x86_ADC;
     INST_TYPE[`:32`,`:N`] x86_ADCX;
     INST_TYPE[`:32`,`:N`] x86_ADOX;
     INST_TYPE[`:32`,`:N`] x86_ADD;
+    INST_TYPE[`:16`,`:N`] x86_ADD;
+    INST_TYPE[`:8`,`:N`] x86_ADD;
     INST_TYPE[`:32`,`:N`] x86_CMP;
+    INST_TYPE[`:16`,`:N`] x86_CMP;
     INST_TYPE[`:8`,`:N`] x86_CMP;
     INST_TYPE[`:32`,`:N`] x86_SBB;
-    INST_TYPE[`:32`,`:N`] x86_SUB];;
+    INST_TYPE[`:16`,`:N`] x86_SBB;
+    INST_TYPE[`:8`,`:N`] x86_SBB;
+    INST_TYPE[`:32`,`:N`] x86_SUB;
+    INST_TYPE[`:16`,`:N`] x86_SUB;
+    INST_TYPE[`:8`,`:N`] x86_SUB;
+    (*** 16-bit SHLD/SHRD, where the count can exceed the size ***)
+    INST_TYPE[`:16`,`:N`] x86_SHLD;
+    INST_TYPE[`:16`,`:N`] x86_SHRD;
+    apply_evex_masking; evex_expand_mask; evex_mask];;
+
+(*** In the ZMM view, VZEROUPPER writes ZMM0-15 like the operands ***)
+
+let X86_OPERATION_CLAUSES_ZMM =
+  let is_vzeroupper th =
+    match lhs(concl th) with
+      Comb(Const("x86_VZEROUPPER",_),_) -> true
+    | _ -> false in
+  X86_OPERATION_CLAUSE x86_VZEROUPPER_ZMM ::
+  filter (fun th -> not(can is_vzeroupper th && is_vzeroupper th))
+         X86_OPERATION_CLAUSES;;
+
+(*** The YMM view refuses 512-bit operands rather than lose the relation
+ *** between the facts about YMMn and about ZMMn
+ ***)
+
+let X86_VIEW_CHECK_CONV tm =
+  if not !x86_zmm_view &&
+     can (find_term (fun t -> match t with
+                                Const("OPERAND512",_) -> true
+                              | _ -> false)) tm
+  then failwith "X86_CONV: a 512-bit operand needs the ZMM view (x86_zmm_view)"
+  else REFL tm;;
 
 (* ------------------------------------------------------------------------- *)
 (* Trivial reassociation and reduction of "word((pc + m) + n)"               *)
@@ -4861,7 +5980,67 @@ let is_read_events = is_read_named_component "events";;
  *** .. if it is a valid byte sequence, or None otherwise.
  ***)
 
-let X86_CONV (decode_ths:thm option array) ths tm =
+(* The parts of the X86_CONV chain that do not depend on decode_ths, ths     *)
+(* or tm are made once, when this file is loaded: making a REWRITE_CONV or   *)
+(* GEN_REWRITE_CONV builds the net of its theorems, which is costly for      *)
+(* long lists such as X86_OPERATION_CLAUSES. expand_conv depends on          *)
+(* x86_zmm_view, so it is made for both views. REWRITE_CONV also takes       *)
+(* basic_net() when it is made, so later changes to the basic rewrites       *)
+(* do not reach X86_CONV.                                                    *)
+
+let X86_CONV =
+  let expand_conv zmm =
+   REWRITE_CONV[add_store_event;add_load_event;add_mask_event;SEQ_ID] THENC
+   ONCE_DEPTH_CONV OPERAND_SIZE_CONV THENC
+   REWRITE_CONV[condition_semantics; aligned_OPERAND128; aligned_OPERAND256;
+                aligned_OPERAND512] THENC
+   REWRITE_CONV[OPERAND_SIZE_CASES] THENC
+   REWRITE_CONV[evex_src;
+                if zmm then OPERAND_CLAUSES_ZMM else OPERAND_CLAUSES] THENC
+   X86_VIEW_CHECK_CONV THENC
+   ONCE_DEPTH_CONV BSID_SEMANTICS_CONV THENC
+   REWRITE_CONV(if zmm then X86_OPERATION_CLAUSES_ZMM
+                else X86_OPERATION_CLAUSES) THENC
+   (*** Opmask accesses (evex_mask, KXNORW, ...) read and write
+    *** `maskregisters :> element (word n)`; fold it into Kn so that it
+    *** matches the assumptions and the component canonicalization. ***)
+   REWRITE_CONV(map GSYM [K0; K1; K2; K3; K4; K5; K6; K7]) THENC
+   REWRITE_CONV([READ_RVALUE;
+                ASSIGN_ZEROTOP_32; READ_ZEROTOP_32; WRITE_ZEROTOP_32;
+                ASSIGN_ZEROTOP_128; READ_ZEROTOP_128; WRITE_ZEROTOP_128;
+                READ_BOTTOM_128;
+                ASSIGN_ZEROTOP_256; READ_ZEROTOP_256; WRITE_ZEROTOP_256;
+                READ_BOTTOM_256]) THENC
+   DEPTH_CONV WORD_NUM_RED_CONV THENC
+   REWRITE_CONV[SEQ; condition_semantics] THENC
+   REWRITE_CONV[bytesize] THENC (* bytesize in add_{load,store}_event *)
+   GEN_REWRITE_CONV TOP_DEPTH_CONV
+    [UNDEFINED_VALUE; UNDEFINED_VALUES; SEQ_ID] THENC
+   GEN_REWRITE_CONV TOP_DEPTH_CONV
+    [ASSIGNS_PULL_ZEROTOP_THM; ASSIGNS_PULL_THM] THENC
+   REWRITE_CONV[ASSIGNS_THM] THENC
+   GEN_REWRITE_CONV TOP_DEPTH_CONV [SEQ_PULL_THM; BETA_THM] THENC
+   GEN_REWRITE_CONV TOP_DEPTH_CONV[assign; seq; UNWIND_THM1; BETA_THM] THENC
+   TRY_CONV(REWRITE_CONV[WRITE_BOTTOM_128; READ_BOTTOM_128;
+                         WRITE_BOTTOM_256; READ_BOTTOM_256]) THENC
+   TRY_CONV(REWRITE_CONV READ_YMM_SSE_EQUIV) THENC
+   REWRITE_CONV[] THENC REWRITE_CONV[WRITE_SHORT; READ_SHORT] THENC
+   TOP_DEPTH_CONV COMPONENT_READ_OVER_WRITE_CONV
+  in
+  let expand_std = expand_conv false
+  and expand_zmm = expand_conv true in
+  let writes_conv =
+   ONCE_DEPTH_CONV
+    (GEN_REWRITE_CONV I [GSYM WORD_ADD] THENC
+     GEN_REWRITE_CONV (RAND_CONV o TOP_DEPTH_CONV) [GSYM ADD_ASSOC] THENC
+     RAND_CONV NUM_REDUCE_CONV) THENC
+   TOP_DEPTH_CONV COMPONENT_WRITE_OVER_WRITE_CONV
+  and tidy_conv =
+   GEN_REWRITE_CONV TOP_DEPTH_CONV [WORD_VAL] THENC
+   ONCE_DEPTH_CONV WORD_PC_PLUS_CONV THENC
+   DEPTH_CONV WORD_NUM_RED_CONV THENC
+   ONCE_DEPTH_CONV NORMALIZE_RELATIVE_ADDRESS_CONV in
+  fun (decode_ths:thm option array) ths tm ->
   (* Find `read RIP .. = ..` from ths (assumptions). *)
   let pc_th = try find
     (fun th ->
@@ -4906,43 +6085,11 @@ let X86_CONV (decode_ths:thm option array) ths tm =
       try Some ((assoc (name_of t) X86_EXECUTE_CASES)) with Failure _ -> None) ts in
   (K eth THENC
    PURE_ONCE_REWRITE_CONV(x86_execute_case_rules) THENC
-   REWRITE_CONV[add_store_event;add_load_event;SEQ_ID] THENC
-   ONCE_DEPTH_CONV OPERAND_SIZE_CONV THENC
-   REWRITE_CONV[condition_semantics; aligned_OPERAND128; aligned_OPERAND256] THENC
-   REWRITE_CONV[OPERAND_SIZE_CASES] THENC
-   REWRITE_CONV[OPERAND_CLAUSES] THENC
-   ONCE_DEPTH_CONV BSID_SEMANTICS_CONV THENC
-   REWRITE_CONV X86_OPERATION_CLAUSES THENC
-   REWRITE_CONV[READ_RVALUE;
-                ASSIGN_ZEROTOP_32; READ_ZEROTOP_32; WRITE_ZEROTOP_32;
-                ASSIGN_ZEROTOP_128; READ_ZEROTOP_128; WRITE_ZEROTOP_128;
-                READ_BOTTOM_128] THENC
-   DEPTH_CONV WORD_NUM_RED_CONV THENC
-   REWRITE_CONV[SEQ; condition_semantics] THENC
-   REWRITE_CONV[bytesize] THENC (* bytesize in add_{load,store}_event *)
-   GEN_REWRITE_CONV TOP_DEPTH_CONV
-    [UNDEFINED_VALUE; UNDEFINED_VALUES; SEQ_ID] THENC
-   GEN_REWRITE_CONV TOP_DEPTH_CONV
-    [ASSIGNS_PULL_ZEROTOP_THM; ASSIGNS_PULL_THM] THENC
-   REWRITE_CONV[ASSIGNS_THM] THENC
-   GEN_REWRITE_CONV TOP_DEPTH_CONV [SEQ_PULL_THM; BETA_THM] THENC
-   GEN_REWRITE_CONV TOP_DEPTH_CONV[assign; seq; UNWIND_THM1; BETA_THM] THENC
-   TRY_CONV(REWRITE_CONV[WRITE_BOTTOM_128]) THENC
-   TRY_CONV(REWRITE_CONV READ_YMM_SSE_EQUIV) THENC
-   REWRITE_CONV[] THENC REWRITE_CONV[WRITE_SHORT; READ_SHORT] THENC
-   TOP_DEPTH_CONV COMPONENT_READ_OVER_WRITE_CONV THENC
+   (if !x86_zmm_view then expand_zmm else expand_std) THENC
    X86_FORCE_CONDITIONAL_CONV ths THENC
-   ONCE_DEPTH_CONV
-    (GEN_REWRITE_CONV I [GSYM WORD_ADD] THENC
-     GEN_REWRITE_CONV (RAND_CONV o TOP_DEPTH_CONV) [GSYM ADD_ASSOC] THENC
-     RAND_CONV NUM_REDUCE_CONV) THENC
-   TOP_DEPTH_CONV COMPONENT_WRITE_OVER_WRITE_CONV THENC
+   writes_conv THENC
    GEN_REWRITE_CONV (SUB_COMPONENTS_CONV o TOP_DEPTH_CONV) ths THENC
-   GEN_REWRITE_CONV TOP_DEPTH_CONV [WORD_VAL] THENC
-   ONCE_DEPTH_CONV WORD_PC_PLUS_CONV THENC
-   DEPTH_CONV WORD_NUM_RED_CONV THENC
-   ONCE_DEPTH_CONV NORMALIZE_RELATIVE_ADDRESS_CONV
- ) tm;;
+   tidy_conv) tm;;
 
 let X86_BASIC_STEP_TAC =
   GEN_BASIC_STEP_TAC "X86" `x86` `:x86state` X86_CONV
